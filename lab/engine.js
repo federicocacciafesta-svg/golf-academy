@@ -19,6 +19,7 @@ export function normalizeEvents(rows){
  if(a.some(x=>!x||!finite(x.time_ms)||x.time_ms<0)||a.some((x,i)=>i&&x.time_ms<=a[i-1].time_ms))throw Error('Eight strictly ordered phases required');
  return a;
 }
+export function phaseSampleIndices(rows,fps,n){const ev=normalizeEvents(rows);if(!finite(fps)||fps<=0||!Number.isInteger(n)||n<1)throw Error('Invalid sampling grid');return Array.from({length:n},(_,i)=>i).filter(i=>ev.some(e=>Math.abs(i*1000/fps-e.time_ms)<=67));}
 export function measure(data,rows){
  const ev=normalizeEvents(rows), f=data.frames, ix=data.landmarkIndices||indices, aspect=data.metadata?.aspect;
  if(!finite(aspect)||aspect<=0||!Array.isArray(f)||f.length<5||f.some((x,i)=>!finite(x.t)||(i&&x.t<=f[i-1].t)))throw Error('Invalid pose timeline');
@@ -36,15 +37,18 @@ export function measure(data,rows){
  const nearest=samples.reduce((m,x)=>Math.min(m,Math.abs(x.t-e.time_ms)),Infinity);
  const reliable=nearest<=50;
  return {...e,samples:a.length,nearestMs:rnd(nearest),headShift:reliable&&enough('head')?shift(value(a,'head',0),refHead):null,hipShift:reliable&&enough('h')?shift(value(a,'h',0),refH):null,tiltChange:reliable&&enough('tilt')&&finite(refTilt)?rnd(value(a,'tilt')-refTilt):null,tilt:reliable&&enough('tilt')?rnd(value(a,'tilt')):null}});
- const active=samples.filter(x=>x.t>=ev[0].time_ms&&x.t<=ev[6].time_ms);
+ const sparse=data.metadata?.coverageMode==='phase-windows';
+ const active=sparse?samples:samples.filter(x=>x.t>=ev[0].time_ms&&x.t<=ev[6].time_ms);
  const maxGap=active.slice(1).reduce((m,x,i)=>Math.max(m,x.t-active[i].t),0);
  const coverage=active.length?active.filter(x=>x.s&&x.h&&x.head).length/active.length:0;
  const down=ev[5].time_ms-ev[3].time_ms;
- const activeRaw=f.filter(x=>x.t>=ev[0].time_ms&&x.t<=ev[6].time_ms);
- const duplicateFraction=activeRaw.length>1?activeRaw.slice(1).filter((x,i)=>x.p&&activeRaw[i].p&&JSON.stringify(x.p)===JSON.stringify(activeRaw[i].p)).length/(activeRaw.length-1):0;
+ const activeRaw=sparse?f:f.filter(x=>x.t>=ev[0].time_ms&&x.t<=ev[6].time_ms);
+ const step=1000/(data.metadata?.requestedFps||30), pairs=activeRaw.slice(1).map((x,i)=>[activeRaw[i],x]).filter(([a,b])=>b.t-a.t<=step*1.1);
+ const duplicateFraction=pairs.length?pairs.filter(([a,b])=>a.p&&b.p&&JSON.stringify(a.p)===JSON.stringify(b.p)).length/pairs.length:0;
+ const allWindows=phases.every(x=>x.headShift!==null&&x.hipShift!==null&&x.tiltChange!==null);
  const finishGap=ev[7].time_ms-ev[5].time_ms;
  const plausible=down>=100&&down<=900&&ev[5].score>=.15&&ev[3].score>=.15&&duplicateFraction<=.1&&finishGap>=200;
- return {phases,angle:data.metadata?.angle,scale:rnd(scale*1000),coverage:rnd(coverage*100),duplicateFraction:rnd(duplicateFraction*100),finishGapMs:rnd(finishGap),maxGap:rnd(maxGap),downMs:rnd(down),timingStatus:plausible?'candidate':'review required',addressScore:ev[0].score,quality:validScale&&coverage>=.8&&maxGap<=100&&duplicateFraction<=.1?'usable 2D samples':'limited 2D samples'};
+ return {phases,angle:data.metadata?.angle,scale:rnd(scale*1000),coverage:rnd(coverage*100),duplicateFraction:rnd(duplicateFraction*100),finishGapMs:rnd(finishGap),coverageMode:sparse?'phase-windows':'full-timeline',maxGap:sparse?null:rnd(maxGap),downMs:rnd(down),timingStatus:plausible?'candidate':'review required',addressScore:ev[0].score,quality:validScale&&coverage>=.8&&(sparse?allWindows:maxGap<=100)&&duplicateFraction<=.1?(sparse?'usable phase-window 2D samples':'usable 2D samples'):'limited 2D samples'};
 }
 export function cropFromPose(data){
  const ix=data.landmarkIndices||indices, points=[];
