@@ -40,8 +40,11 @@ export function measure(data,rows){
  const maxGap=active.slice(1).reduce((m,x,i)=>Math.max(m,x.t-active[i].t),0);
  const coverage=active.length?active.filter(x=>x.s&&x.h&&x.head).length/active.length:0;
  const down=ev[5].time_ms-ev[3].time_ms;
- const plausible=down>=100&&down<=900&&ev[5].score>=.15&&ev[3].score>=.15;
- return {phases,angle:data.metadata?.angle,scale:rnd(scale*1000),coverage:rnd(coverage*100),maxGap:rnd(maxGap),downMs:rnd(down),timingStatus:plausible?'candidate':'review required',addressScore:ev[0].score,quality:validScale&&coverage>=.8&&maxGap<=100?'usable 2D samples':'limited 2D samples'};
+ const activeRaw=f.filter(x=>x.t>=ev[0].time_ms&&x.t<=ev[6].time_ms);
+ const duplicateFraction=activeRaw.length>1?activeRaw.slice(1).filter((x,i)=>x.p&&activeRaw[i].p&&JSON.stringify(x.p)===JSON.stringify(activeRaw[i].p)).length/(activeRaw.length-1):0;
+ const finishGap=ev[7].time_ms-ev[5].time_ms;
+ const plausible=down>=100&&down<=900&&ev[5].score>=.15&&ev[3].score>=.15&&duplicateFraction<=.1&&finishGap>=200;
+ return {phases,angle:data.metadata?.angle,scale:rnd(scale*1000),coverage:rnd(coverage*100),duplicateFraction:rnd(duplicateFraction*100),finishGapMs:rnd(finishGap),maxGap:rnd(maxGap),downMs:rnd(down),timingStatus:plausible?'candidate':'review required',addressScore:ev[0].score,quality:validScale&&coverage>=.8&&maxGap<=100&&duplicateFraction<=.1?'usable 2D samples':'limited 2D samples'};
 }
 export function cropFromPose(data){
  const ix=data.landmarkIndices||indices, points=[];
