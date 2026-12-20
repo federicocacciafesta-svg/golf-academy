@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const BUILD='0.3.2', base=new URL('./',location.href);
+const BUILD='0.4.0', base=new URL('./',location.href);
 const button=document.getElementById('refresh'), label=document.getElementById('updateStatus');
 let checking=false, available=null, lastCheck=0, registration=null;
 const active=()=>!document.getElementById('stop').disabled;
