@@ -21,10 +21,10 @@ async function prepareShared(){
  const start=performance.now(),frames=new Map();let pixels=0;
  try{
  if(!sourceBlob)throw Error('No source clip');
- if(!window.MP4Box)await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/mp4box@0.5.4/dist/mp4box.all.min.js';s.onload=resolve;s.onerror=()=>reject(Error('Demuxer unavailable'));document.head.append(s)});
- const info=await decodeVideo(sourceBlob,window.MP4Box,(f,t)=>{
+ const mod=await import('https://cdn.jsdelivr.net/npm/mp4box@0.5.4/+esm');const demux=mod.default?.createFile?mod.default:mod;if(!demux.createFile||!demux.DataStream)throw Error('MP4 module exports missing: '+Object.keys(demux).join(','));
+ const info=await decodeVideo(sourceBlob,demux,(f,t)=>{
  if(f.displayWidth!==v.videoWidth||f.displayHeight!==v.videoHeight)throw Error('Orientation or size mismatch');
- const w=f.displayWidth,h=f.displayHeight;pixels+=w*h*4;if(pixels>180*1024*1024)throw Error('Frame cache memory limit');
+ const w=f.displayWidth,h=f.displayHeight;pixels+=w*h*4;if(pixels>256*1024*1024)throw Error('Frame cache memory limit');
  const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(f,0,0);frames.set(t,c);
  });
  const grid=selectGrid(info.timestamps,30).map(i=>info.timestamps[i]);
