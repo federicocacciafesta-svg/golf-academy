@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0e2822">
+  <title>Golf Academy · Shaft Lab 0.8</title>
+  <link rel="stylesheet" href="./lab08.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 42 46" width="38" height="42" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <ellipse cx="20" cy="36" rx="17" ry="6"/><path d="M17 35V4l18 6-18 7"/>
+        <circle cx="27" cy="32" r="2" fill="currentColor"/>
+      </g>
+    </svg>
+    Golf Academy
+  </div>
+  <nav><a href="preview072.html">Lab 0.7.2</a><a href="../">Academy ↗</a></nav>
+</header>
+<main>
+  <p class="eyebrow">Precision lab &nbsp; / &nbsp; 0.8 preview</p>
+  <h1>Follow the shaft.</h1>
+  <p class="lead">Review one swing, frame by frame. See where the shaft is visible and where the evidence runs out.</p>
+  <section>
+    <h2><span>01</span> Your swing</h2>
+    <div class="split">
+      <div>
+        <label for="videoFile">Load a single clip</label>
+        <input id="videoFile" type="file" accept="video/*,.mov,.mp4">
+        <small>Normal speed, up to 12 s. For continuous tracking use upright H.264 MP4/MOV, up to 100 MB and 720 frames.</small>
+        <label>Camera view
+          <select id="angle"><option value="back">Down the line</option><option value="side">Face on</option></select>
+        </label>
+        <details><summary>Record with the camera</summary>
+          <div class="row"><label>Lens <select id="camera"><option value="environment">Rear</option><option value="user">Front</option></select></label>
+            <label>Request <select id="fps"><option value="60">60 fps</option><option value="30">30 fps</option></select></label></div>
+          <div class="row"><button id="open">Open camera</button><button id="record" disabled>Record swing</button>
+            <button id="stop" disabled>Stop</button><button id="close" disabled>Close</button></div>
+          <p id="cameraStatus" class="muted">Keep your whole body and the club in view. Recording format depends on the browser.</p>
+        </details>
+      </div>
+      <video id="video" muted playsinline controls preload="auto" aria-label="Original swing video"></video>
+    </div>
+  </section>
+  <section>
+    <h2><span>02</span> Shaft tracking</h2>
+    <p>For the entire clip you only need the club model. To add the eight phase markers, run SwingNet in section 03 first.</p>
+    <div class="split">
+      <div>
+        <label for="clubModel">SwingTrace · club_416.onnx</label>
+        <input type="file" id="clubModel" accept=".onnx">
+        <small>Use the private 416 model. Video and inference stay on this device. Internet is needed to load the runtimes.</small>
+      </div>
+      <div>
+        <label>Analysis range
+          <select id="clubMode"><option value="continuous">Entire clip · every source frame</option>
+            <option value="windows">Phase windows · SwingNet required</option></select>
+        </label>
+        <label>Processing
+          <select id="clubBackend"><option value="wasm">CPU · WASM</option>
+            <option value="webgpu">GPU · WebGPU experimental</option></select>
+        </label>
+      </div>
+    </div>
+    <details><summary>Model memory and device</summary>
+      <label><input id="clubKeep" type="checkbox" checked> Keep the club model ready between swings</label>
+      <button id="clubRelease">Release club model</button>
+      <p class="muted" id="clubMemory">No retained club session.</p>
+      <small id="deviceInfo"></small>
+    </details>
+    <div class="row"><button class="primary" id="clubRun">Track shaft</button>
+      <button id="cancelClub" hidden>Stop tracking</button></div>
+    <progress id="clubProgress" hidden max="1" value="0" aria-label="Tracking progress"></progress>
+    <p id="clubStatus" role="status">Keep this tab visible during analysis. A full clip takes longer than the phase windows.</p>
+    <div id="clubResults"></div>
+  </section>
+  <section>
+    <h2><span>03</span> Swing phases &amp; body</h2>
+    <p>Run SwingNet for phase markers alone, or combine it with MediaPipe and the selected tracking mode.</p>
+    <div class="split">
+      <label>SwingNet CNN <input id="cnn" type="file" accept=".onnx"></label>
+      <label>SwingNet sequence model <input id="rnn" type="file" accept=".onnx"></label>
+    </div>
+    <p class="muted" id="modelStatus">Select both ONNX files, or use models saved on this browser.</p>
+    <div class="row"><button id="remember">Save both models</button><button id="forget">Forget saved models</button></div>
+    <label><input id="clubEnable" type="checkbox" checked> Include shaft tracking in combined analysis</label>
+    <div class="row"><button id="phase">Run SwingNet</button><button id="quick" class="primary">Combined analysis</button></div>
+    <p id="status" role="status">Ready. Load a video to begin.</p>
+    <details><summary>Body sampling, framing and research imports</summary>
+      <div class="split">
+        <label>Body sampling <select id="sampleRate"><option value="30">30 fps</option><option value="60">60 fps · experimental</option></select></label>
+        <label>SwingNet framing <select id="framing"><option value="full">Original frame</option><option value="crop">Automatic crop · experimental</option></select></label>
+      </div>
+      <p class="muted">Combined analysis uses original framing and samples pose near the phases. Use the full body timeline for automatic cropping.</p>
+      <div class="row"><button id="pose">Body only</button><button id="both">Body timeline + SwingNet</button></div>
+      <label>Pose JSON <input id="poseFile" type="file" accept=".json"></label>
+      <label>SwingNet JSON <input id="phaseFile" type="file" accept=".json"></label>
+      <select id="clip" hidden aria-label="Imported clip"></select><button id="usePhase" hidden>Use selected clip</button>
+    </details>
+  </section>
+  <section>
+    <h2><span>04</span> Review &amp; export</h2>
+    <p id="summary">Waiting for phase and body data.</p>
+    <div id="phaseButtons" class="row"></div>
+    <canvas id="review" hidden></canvas><p id="reviewNote" class="muted"></p><div id="metrics"></div>
+    <p id="coach">Check the image before making a swing change.</p>
+    <div class="row"><button id="voice">Read observation</button><button class="primary" id="export">Export analysis JSON ↓</button></div>
+    <small>The export contains observations and diagnostics. It excludes video, frame images and weights.</small>
+  </section>
+  <footer>
+    <p>Experimental 2D observations. A candidate is a fitted line in the camera image. No inference of 3D shaft plane, face angle, ball speed or confirmed impact.</p>
+    <a href="https://github.com/wmcnally/golfdb">SwingNet · GolfDB</a> (CC BY-NC 4.0) &nbsp; · &nbsp;
+    <a href="https://github.com/nishsm/golf-club-detection-swingtrace">SwingTrace</a> (AGPL-3.0 declared)
+  </footer>
+</main>
+<script type="module" src="./lab08.js"></script>
+</body></html>
