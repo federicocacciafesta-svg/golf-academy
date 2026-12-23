@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b201d"><meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Golf Academy · Live 01</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f5f7f0;background:#0b201d;font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums;--line:#35534c;--sub:#b5cbc3;--green:#99efca}
+main{width:min(1040px,94%);margin:auto;padding-bottom:max(30px,env(safe-area-inset-bottom))}
+header,.row,.buttons,.metrics{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{height:55px;border-bottom:1px solid var(--line);font-size:17px;font-weight:650}
+.tag,header span{font-size:11px;text-transform:uppercase;letter-spacing:1.55px;color:var(--green);font-weight:650}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,39px);line-height:1.1;letter-spacing:-1.3px;font-weight:580;margin:18px 0 7px}
+h2{font-size:19px;letter-spacing:-.4px}small,p,label{color:var(--sub)}small{font-size:13px}
+.layout{display:grid;grid-template-columns:1fr 1.14fr;gap:18px;align-items:start;margin:15px 0}
+.panel,details{padding:15px;border-radius:16px;border:1px solid var(--line);background:#122c27;margin-bottom:12px}
+button,select{background:#1b3c34;border:1px solid var(--line);border-radius:11px;padding:10px 12px;color:inherit;font:inherit;min-height:44px;cursor:pointer}
+button.primary{background:var(--green);color:#08241c;font-weight:660;flex:2}button:disabled,select:disabled{opacity:.42;cursor:default}
+button:not(:disabled):active{transform:translateY(1px)}button:focus-visible,select:focus-visible{outline:2px solid white;outline-offset:3px}
+#stop{background:#693531;border-color:#a5645c;flex:1}
+#stage{position:relative;background:#061512;border:1px solid var(--line);border-radius:17px;overflow:hidden;display:grid;place-items:center;min-height:248px}
+video,#simulation{display:block;width:100%;height:min(68vh,720px);object-fit:contain}
+[hidden]{display:none!important}
+#standby{padding:22px;text-align:center;max-width:380px}#standby svg{height:102px;max-width:100%;margin-bottom:8px}
+#signal{position:absolute;top:10px;left:10px;background:#071e19df;border-radius:9px;padding:6px 12px;font-weight:620;font-size:14px;color:var(--green)}
+#flash{position:absolute;bottom:10px;left:10px;right:10px;border-radius:12px;background:#081815e8;padding:12px;text-align:center;font-size:19px}
+#banner{margin:7px 0;color:#ffda92;font-size:14px;min-height:20px}
+.metrics{flex-wrap:nowrap;gap:4px;padding-top:10px}.metrics div{flex:1}.metrics b{display:block;font-size:clamp(22px,3vw,31px);font-weight:540;line-height:1.25}.metrics small{font-size:12px}
+#count{color:var(--green)}.buttons{margin:10px 0}.buttons button{flex:auto}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);vertical-align:middle}
+#meter{height:5px;border-radius:5px;background:#294840;overflow:hidden;margin:11px 0}#bar{height:100%;width:0;background:#e8c383}
+#message{font-size:17px;line-height:1.34;font-weight:550;color:white;margin-top:8px}
+#replay{display:block;width:100%;max-height:47vh;object-fit:contain;background:#071913;margin:10px auto;border-radius:10px}
+#slider{width:100%;accent-color:var(--green)}
+#playback{color:var(--green);font-size:13px}
+details{margin-top:12px}summary{cursor:pointer;font-weight:620}
+details p{font-size:14px;margin-top:10px}#list{margin:10px 0;max-height:250px;overflow:auto}
+#list .row{padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+#result{color:#f5f6e8;font-size:16px;margin-top:7px}
+footer{padding:6px 0;color:var(--sub);font-size:12px}
+@media(max-width:730px){.layout{grid-template-columns:1fr;gap:10px;margin:10px 0}#stage{min-height:150px}#standby{padding:12px 18px;font-size:14px}#standby svg{height:65px;margin-bottom:2px}video,#simulation{height:42vh;height:42svh}
+header{height:45px}h1{font-size:26px;margin:12px 0 4px}.lead{font-size:14px}.panel{padding:12px}body.running h1,body.running .lead{display:none}body.running #stage{min-height:0}#banner:empty{display:none}.buttons{margin:8px 0}.metrics{padding-top:7px}}
+</style></head>
+<body><main><header>Golf Academy<span>Live &nbsp; / &nbsp; 01</span></header>
+<h1>Sessione al campo pratica</h1><p class="lead">Metti il telefono in verticale su un appoggio stabile, dietro le mani lungo la linea di tiro. Lascia spazio al bastone sopra la testa.</p>
+<div class="layout"><div>
+<div id="stage">
+<div id="standby"><svg viewBox="0 0 210 106" aria-hidden="true" fill="none" stroke="#99efca" stroke-width="2.2" stroke-linecap="round"><path d="M56 23V7h22m54 0h22v16m0 60v16h-22m-54 0H56V83" stroke="#63948b"/><circle cx="113" cy="27" r="7"/><path d="M108 35L94 57l-8 29m8-29 12 12 1 17m-4-46 6 13 10 5 19 26h-6M78 87h64"/><circle cx="142" cy="83" r="2" fill="#ffda92" stroke="none"/></svg>
+<p>Riprendi un solo golfista destro a figura intera. Per la prova dell’asta serve uno sfondo chiaro e uniforme.</p></div>
+<video id="video" muted autoplay playsinline hidden></video><canvas id="simulation" width="360" height="640" hidden></canvas>
+<div id="signal" hidden></div><div id="flash" hidden></div></div>
+<div id="banner" role="status"></div>
+<div class="buttons"><button id="start" class="primary">Avvia fotocamera</button><button id="stop" hidden>Termina</button></div>
+<div class="row"><label for="freq">Frequenza richiesta</label><select id="freq"><option value="60">60 fps</option><option value="30">30 fps</option></select><label><input type="checkbox" id="voice" checked> Voce</label></div>
+</div>
+<div>
+<section class="panel"><div class="row"><div class="tag">Acquisizione</div><small id="source">In attesa</small></div>
+<div class="metrics"><div><b id="count">0</b><small>Swing stimati</small></div><div><b id="rate">—</b><small>fps ricevuti</small></div><div><b id="gaps">0</b><small>Pause &gt;55 ms</small></div></div>
+<div id="meter"><div id="bar"></div></div>
+<p id="message" aria-live="polite">Avvia e resta fermo un secondo prima dello swing.</p>
+<small id="meta">Il contatore si riattiva da solo tra i colpi.</small></section>
+<section class="panel" id="last" hidden><div class="row"><h2>Ultimo swing</h2><span id="playback"></span></div><p id="result"></p>
+<canvas id="replay" width="360" height="640"></canvas>
+<input type="range" id="slider" aria-label="Fotogramma dell’ultimo swing" min="0" max="0" value="0">
+<div class="buttons"><button id="prev" aria-label="Fotogramma precedente">◀</button><button id="slow">Rallentatore</button><button id="next" aria-label="Fotogramma successivo">▶</button></div><small id="detail"></small></section>
+<section class="panel"><h2>Resoconto</h2><div id="list"><small>Nessun colpo rilevato.</small></div><div class="buttons"><button id="save" disabled>Esporta dati</button><button id="clear" disabled>Azzera</button></div><small id="privacy">Le immagini restano nella memoria di questa scheda. L’esportazione include solo dati numerici e impostazioni. Azzera per eliminare anche l’ultimo replay.</small></section>
+</div></div>
+<details><summary>Come fare la prima prova</summary><p>Apri la pagina in Safari e consenti la fotocamera posteriore. Inquadra corpo e bastone, poi mantieni il telefono fermo. Quando appare «Pronto» fai uno swing completo, mantieni il finale per un istante e torna all’address. Attendi di nuovo «Pronto». Per confrontare le frequenze, prova cinque swing a 60 fps richiesti, termina, esporta e ripeti a 30 fps. Il nuovo avvio sostituisce la sessione precedente.</p><p>La voce è facoltativa. Se il dispositivo dispone di una voce italiana locale, sentirai un avviso quando il sistema è pronto e dopo ogni movimento rilevato. Lascia la pagina visibile e lo schermo acceso. La prova si arresta passando a un’altra app.</p></details>
+<details><summary>Cosa misura questa prova</summary><p>Il programma conserva in memoria gli ultimi 3,1 secondi, al massimo 200 immagini in scala di grigi a 360 × 640. Usa le differenze tra fotogrammi per cercare quiete, salita e movimento rapido. «Pronto» indica quiete della scena. Persone sullo sfondo, movimenti del telefono e gesti simili possono produrre errori. Il conteggio non conferma il contatto con la pallina.</p>
+<p>Cerca lo shaft come un tratto sottile e scuro davanti a uno sfondo chiaro, nel breve intervallo intorno al picco di movimento. Mostra una stima solo se trova almeno tre tratti compatibili. Il segno positivo indica un’asta che diventa più piatta rispetto all’orizzontale nel video. Questa versione non identifica articolazioni, impatto, velocità della palla o movimento 3D. Controlla la linea sul replay prima di interpretare i dati.</p>
+<p>Gli fps ricevuti sono calcolati sui timestamp dei fotogrammi elaborati, in una finestra di 1,8 secondi. La frequenza richiesta può differire dalla frequenza comunicata dalla fotocamera e da quella elaborata. Le pause sono intervalli sopra 55 ms, non un conteggio esatto dei fotogrammi persi.</p></details>
+<footer>Golf Academy · Prova sperimentale live 01 · Elaborazione sul dispositivo · Nessun microfono</footer>
+</main><script>
+const W=360,H=640,PIX=W*H
+function small(a){
+ let out=new Uint8Array(14400)
+ for(let y=0,i=0;y<H;y+=4)for(let x=0;x<W;x+=4){
+ let v=0;for(let j=y*W+x;j<(y+4)*W+x;j+=W)v+=a[j]+a[j+1]+a[j+2]+a[j+3]
+ out[i++]=v>>4
+ }
+ return out
+}
+function change(a,b){
+ let sum=0,count=0,yy=0,outer=0
+ for(let y=8;y<144;y++)for(let x=0;x<90;x++){
+ let i=y*90+x;if(Math.abs(a[i]-b[i])>25){
+ if(x<4||x>=86||y<18||y>137)outer++
+ else {count++;yy+=y}
+ }}
+ return {m:count,cy:count?yy/count:0,outer}
+}
+class Detector{
+ constructor(){this.reset()}
+ reset(until=-Infinity){this.state='settle';this.still=null;this.until=until;this.last=null;this.log=[]}
+ step(t,s){
+ if(this.last!=null&&(t-this.last>145||t<=this.last))this.reset()
+ this.last=t
+ const {m,cy,outer}=s
+ if(t<this.until)return
+ if(m>1300||outer>125){this.reset(t+250);return}
+ this.log.push({t,...s});while(this.log[0].t<t-3000)this.log.shift()
+ if(this.state==='settle'){
+ if(m<=42){this.still??=t;if(t-this.still>=260)this.state='ready'}
+ else this.still=null
+ }else if(this.state==='ready'){
+ if(m>=56){this.a=t;this.y=cy;this.lo=cy;this.state='rise';this.strength=0}
+ }else if(this.state==='rise'){
+ if(m>=32)this.lo=Math.min(this.lo,cy)
+ this.strength=Math.max(this.strength,m)
+ const delta=t-this.a
+ if(delta>2200){this.reset();return}
+ if(delta>300&&m>=190&&this.strength>=100&&this.y-this.lo>11&&cy-this.lo>8){
+ this.state='fast';this.b=t;this.peak=m;this.pt=t;this.hits=1
+ }
+ }else{
+ if(m>this.peak){this.peak=m;this.pt=t}
+ if(m>180)this.hits++
+ if(t-this.b>=525){
+ const ok=this.hits>=4&&this.peak>=225&&this.log.some(q=>q.t>this.pt&&q.m<this.peak*.79)
+ const event={start:this.a,burst:this.b,peak:this.pt,score:this.peak,end:t}
+ this.reset(t+(ok?850:180))
+ if(ok)return event
+ }
+ }
+ }
+}
+function shaft(a){
+ // Detect narrow dark ridges against a light background. The trial is for a right-handed down-the-line view.
+ const xs=[],ys=[]
+ for(let y=8;y<366;y++)for(let x=5;x<245;x++){
+ const i=y*W+x,p=a[i],l=a[i-4],r=a[i+4]
+ if(p<=a[i-1]&&p<a[i+1]&&l>111&&r>111&&Math.abs(l-r)<28&&Math.min(l,r)>p+19&&Math.min(a[i-3],a[i+3])>p+10){xs.push(x);ys.push(y)}
+ }
+ if(xs.length<33||xs.length>3500)return null
+ let max=0,bi=0,bs=0
+ const votes=new Uint16Array(900)
+ for(let s=.075;s<=1.101;s+=.0125){
+ votes.fill(0)
+ for(let j=0;j<xs.length;j++){let i=Math.round(xs[j]-s*ys[j])+480;votes[i]++}
+ for(let i=1;i<899;i++){
+ const v=votes[i-1]+votes[i]+votes[i+1];if(v>max){max=v;bi=i-480;bs=s}
+ }}
+ if(max<32)return null
+ let pts=[]
+ for(let j=0;j<xs.length;j++)if(Math.abs(xs[j]-bs*ys[j]-bi)<=2)pts.push([xs[j],ys[j]])
+ let runs=[[]]
+ for(let p of pts){let last=runs.at(-1);if(last.length&&p[1]-last.at(-1)[1]>6)runs.push([]);runs.at(-1).push(p)}
+ let v=runs.sort((a,b)=>b.length-a.length)[0]
+ if(v.length<30)return null
+ let mx=0,my=0;for(let p of v){mx+=p[0]/v.length;my+=p[1]/v.length}
+ let xy=0,yy=0;for(let [x,y] of v){xy+=(x-mx)*(y-my);yy+=(y-my)**2}
+ let slope=xy/yy,d=mx-my*slope,y0=v[0][1],y1=v.at(-1)[1],span=y1-y0
+ let err=Math.sqrt(v.reduce((s,[x,y])=>s+(x-y*slope-d)**2,0)/v.length)
+ if(!(span>=35&&v.length>=.68*span&&slope>.08&&err<.85))return null
+ return {deg:Math.atan2(1,slope)*180/Math.PI,line:[slope*y0+d,y0,slope*y1+d,y1],span,err}
+}
+function evaluate(frames,event){
+ let series=[],current=[],last=-Infinity
+ for(let f of frames){
+ if(f.t<event.burst-72||f.t>event.peak+40||f.t-last<25)continue
+ last=f.t
+ const a=shaft(f.a)
+ if(!a){current=[];continue}
+ const prev=current.at(-1),d=prev?f.t-prev.t:0
+ if(prev&&(d>55||Math.abs(a.deg-prev.deg)>17||a.line[3]+30<prev.line[3]))current=[]
+ current.push({...a,t:f.t})
+ if(current.length>=3&&current.at(-1).line[3]-current[0].line[3]>=12&&series.length===0)series=current.slice()
+ }
+ return series
+}
+class Session{
+ constructor(){this.det=new Detector();this.frames=[];this.prev=null;this.last=null;this.events=[];this.gaps=0;this.total=0;this.samples=0;this.timeline=[];this.rate=0;this.maxGap=0}
+ push(t,a){
+ if(this.last!==null&&t<=this.last)return null
+ let dt=this.last===null?0:t-this.last
+ this.maxGap=Math.max(this.maxGap,dt)
+ if(dt>55)this.gaps++
+ if(dt>145){this.det.reset();this.prev=null;this.frames=[];this.timeline=[]}
+ this.last=t;this.total++;this.frames.push({t,a})
+ while(t-this.frames[0].t>3100||this.frames.length>200)this.frames.shift()
+ this.timeline.push(t);while(t-this.timeline[0]>1800)this.timeline.shift()
+ this.rate=this.timeline.length>1?1000*(this.timeline.length-1)/(t-this.timeline[0]):0
+ if(this.prev&&t-this.prev.t<25)return
+ const b=small(a);this.samples++
+ let e=null
+ if(this.prev){this.lastMotion=change(b,this.prev.b);const gap=t-this.prev.t;if(gap>39&&gap<145)this.lastMotion.m*=Math.pow(33.3333/gap,.65);e=this.det.step(t,this.lastMotion)}
+ this.prev={t,b};if(!e)return
+ const clip=this.frames.filter(f=>f.t>=e.start-340)
+ const series=evaluate(clip,e)
+ const info={...e,rate:+this.rate.toFixed(2),frames:clip.length,maxGapMs:+Math.max(0,...clip.slice(1).map((f,i)=>f.t-clip[i].t)).toFixed(2),series:series.map(q=>({ms:Math.round(q.t),deg:+q.deg.toFixed(2)})),changeDeg:series.length?+(series[0].deg-series.at(-1).deg).toFixed(2):null,spanMs:series.length?Math.round(series.at(-1).t-series[0].t):null}
+ this.events.push(info)
+ return {info,clip,series}
+ }
+ summary(){return {frames:this.total,detectorSteps:this.samples,rateLast:+this.rate.toFixed(2),intervalsOver55:this.gaps,maxGapMs:+this.maxGap.toFixed(1),events:this.events}}
+}
+if(typeof module!=='undefined')module.exports={Session,Detector,shaft,small,change,evaluate,W,H,PIX}
+
+const $=id=>document.getElementById(id),put=(id,v)=>$(id).textContent=v,show=(id,v)=>$(id).hidden=!v
+const video=$('video'),work=document.createElement('canvas');work.width=W;work.height=H
+const ctx=work.getContext('2d',{willReadFrequently:true}),rctx=$('replay').getContext('2d'),sctx=$('simulation').getContext('2d'),image=rctx.createImageData(W,H)
+let s=null,meta={},last=null,epoch=0,active=false,stream=null,handle=0,method='',wall=0,phase='',timer=0,flash=0,stall=0,playing=false,localVoice=null,frameNo=0,clipIndex=0,loadMs=0,loadCount=0
+const fmt=(x,d=0)=>x==null?'—':Number(x).toFixed(d).replace('.',',').replace('-','−')
+const signed=x=>(x>0?'+':'')+fmt(x,1)+'°'
+const speech=window.speechSynthesis
+function voices(){if(speech)localVoice=speech.getVoices().find(v=>v.localService&&/^it[-_]/i.test(v.lang))||null}
+function say(t){if(!speech||!$('voice').checked||!localVoice)return
+ try{speech.cancel();let u=new SpeechSynthesisUtterance(t);u.voice=localVoice;u.lang=localVoice.lang;speech.speak(u)}catch{}}
+voices();speech?.addEventListener?.('voiceschanged',voices)
+$('voice').onchange=()=>{voices();if(!$('voice').checked)speech?.cancel();else if(localVoice)say('Voce attiva');else put('banner','Voce italiana locale non disponibile. Gli avvisi visivi restano attivi.')}
+function raster(c,a){let b=image.data;for(let i=0,j=0;i<PIX;i++,j+=4){b[j]=b[j+1]=b[j+2]=a[i];b[j+3]=255}c.putImageData(image,0,0)}
+function pause(){playing=false;clearTimeout(timer);put('slow','Rallentatore')}
+function replay(i){
+ if(!last)return
+ i=Math.max(0,Math.min(last.clip.length-1,i));clipIndex=i;$('slider').value=i
+ const f=last.clip[i];raster(rctx,f.a);let q=last.series.find(v=>v.t===f.t)
+ if(q){let [x,y,a,b]=q.line;rctx.beginPath();rctx.moveTo(x,y);rctx.lineTo(a,b);rctx.strokeStyle='#061a18';rctx.lineWidth=5;rctx.stroke();rctx.strokeStyle='#57ffcc';rctx.lineWidth=2.5;rctx.stroke()}
+ put('playback',(i+1)+' / '+last.clip.length+(q?' · '+fmt(q.deg,1)+'°':''))
+}
+function runReplay(){
+ if(!playing||!last)return
+ if(clipIndex>=last.clip.length-1){pause();return}
+ let delay=(last.clip[clipIndex+1].t-last.clip[clipIndex].t)*4
+ timer=setTimeout(()=>{if(!playing)return;replay(clipIndex+1);runReplay()},Math.max(12,delay))
+}
+$('slow').onclick=()=>{if(playing)return pause();if(!last)return;if(clipIndex>=last.clip.length-1)replay(0);playing=true;put('slow','Pausa');runReplay()}
+$('slider').oninput=e=>{pause();replay(+e.target.value)}
+$('prev').onclick=()=>{pause();replay(clipIndex-1)};$('next').onclick=()=>{pause();replay(clipIndex+1)}
+function notify(r){
+ pause();last=r;const e=r.info,n=s.events.length
+ show('last',true);$('slider').max=r.clip.length-1
+ const i=r.clip.findIndex(f=>f.t>=(r.series[0]?.t??e.peak));replay(i<0?0:i)
+ put('result',e.changeDeg==null?'Movimento rilevato. Asta non misurabile.':r.series.map(q=>fmt(q.deg,1)+'°').join(' → ')+' · Δ '+signed(e.changeDeg))
+ put('detail',(e.spanMs?'Stima 2D su '+e.spanMs+' ms. ':'')+'Replay di '+e.frames+' immagini. Intervallo massimo '+fmt(e.maxGapMs)+' ms.')
+ if(n===1)$('list').replaceChildren()
+ const node=document.createElement('div');node.className='row'
+ for(let v of ['Swing '+n,fmt(e.rate,1)+' fps',e.changeDeg==null?'Asta —':signed(e.changeDeg)]){let z=document.createElement('span');z.textContent=v;node.append(z)}
+ $('list').prepend(node);put('count',n)
+ put('flash','Swing '+n+(e.changeDeg==null?' · Asta non leggibile':' · '+signed(e.changeDeg)))
+ show('flash',true);clearTimeout(flash);flash=setTimeout(()=>show('flash',false),1900)
+ say('Swing '+n+(e.changeDeg==null?'. Asta non leggibile.':'. Traccia disponibile.'))
+}
+function processFrame(t,a){
+ const ev=s.push(t,a);if(ev)notify(ev)
+ const p=t<s.det.until?'cool':s.det.state
+ if(phase!==p){
+ let m={settle:['Attesa','Resta fermo in posizione per un secondo.'],ready:['Pronto','Pronto per lo swing.'],rise:['Movimento','Movimento in corso.'],fast:['Analisi','Verifico la sequenza.'],cool:['Pausa','Torna alla posizione iniziale.']}[p]
+ put('signal',m[0]);put('message',m[1]);phase=p
+ if(p==='ready'){show('flash',false);say('Pronto')}
+ }
+ if(t-wall>=200||ev){wall=t;put('rate',s.rate?fmt(s.rate,1):'—');put('gaps',s.gaps);$('bar').style.width=Math.min(100,(s.lastMotion?.m||0)/4)+'%'}
+}
+function finish(msg='Sessione terminata.'){
+ epoch++;active=false;clearInterval(stall);clearTimeout(flash);pause()
+ if(method==='video')video.cancelVideoFrameCallback?.(handle);else cancelAnimationFrame(handle)
+ if(stream){for(let tr of stream.getTracks())tr.stop();stream=null}
+ video.pause();video.srcObject=null;ctx.clearRect(0,0,W,H);sctx.clearRect(0,0,W,H);speech?.cancel()
+ if(s){s.frames=[];s.prev=null}
+ document.body.classList.remove('running')
+ for(let id of ['video','simulation','signal','stop','flash'])show(id,false)
+ show('standby',true);show('start',true);if($('demo'))show('demo',true)
+ $('freq').disabled=false;$('save').disabled=!s?.total;$('clear').disabled=!s
+ put('message',msg);$('bar').style.width='0%'
+}
+function reset(){
+ pause();last=null;clipIndex=0;s=null;phase='';wall=-Infinity;loadMs=loadCount=0;meta={}
+ rctx.clearRect(0,0,W,H);image.data.fill(0);show('last',false)
+ put('list','Nessun colpo rilevato.');put('count','0');put('rate','—');put('gaps','0');put('banner','');put('source','In attesa');put('meta','Il contatore si riattiva da solo tra i colpi.')
+ $('save').disabled=$('clear').disabled=true
+}
+function begin(kind){
+ reset();active=true;s=new Session();let id=++epoch
+ meta={source:kind,version:1,requested:kind==='camera'?+$('freq').value:30}
+ show('start',false);if($('demo'))show('demo',false);show('stop',true);$('freq').disabled=true
+ put('message','Preparazione…');voices()
+ if(kind==='camera'){say('Avvio sessione');if(!localVoice&&$('voice').checked)put('banner','Nessuna voce italiana locale. Segui gli avvisi sullo schermo.')}
+ return id
+}
+function fail(id,e){
+ if(id!==epoch)return
+ const reasons={NotAllowedError:'Accesso negato. Consenti la fotocamera nelle impostazioni del sito in Safari.',NotFoundError:'Nessuna fotocamera disponibile.',NotReadableError:'Fotocamera occupata. Chiudi le altre app che la usano.'}
+ finish('Prova interrotta.');put('banner',reasons[e.name]||e.message||'Errore della fotocamera.')
+}
+$('start').onclick=async()=>{
+ if(active)return
+ let id=begin('camera')
+ try{
+ if(!isSecureContext||!navigator.mediaDevices?.getUserMedia)throw Error('Apri la pagina HTTPS in Safari per usare la fotocamera.')
+ let feed=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:meta.requested,max:meta.requested}},audio:false})
+ if(epoch!==id){feed.getTracks().forEach(t=>t.stop());return}
+ stream=feed
+ const tr=stream.getVideoTracks()[0];tr.onended=()=>{if(id===epoch)finish('Fotocamera scollegata.')}
+ video.srcObject=stream;video.muted=true;show('video',true);show('standby',false)
+ await video.play();if(id!==epoch)return
+ const cfg=tr.getSettings();meta.cameraRate=cfg.frameRate||null;meta.facing=cfg.facingMode||'unknown'
+ if(cfg.facingMode==='user')throw Error('È attiva la fotocamera frontale. Serve la posteriore.')
+ document.body.classList.add('running');show('signal',true)
+ method=typeof video.requestVideoFrameCallback==='function'?'video':'animation';meta.clock=method
+ let base=null,prev=null,alive=performance.now();frameNo=0
+ const schedule=()=>{handle=method==='video'?video.requestVideoFrameCallback(loop):requestAnimationFrame(loop)}
+ function loop(now,m){
+ if(id!==epoch)return
+ try{
+ const w=video.videoWidth,h=video.videoHeight,ts=(m?.mediaTime??video.currentTime)*1000
+ if(video.readyState>=2&&w>0&&h>0&&Number.isFinite(ts)&&ts!==prev){
+ if(w>=h)throw Error('Ruota il telefono in verticale e riavvia la fotocamera.')
+ if(prev!=null&&ts<prev)throw Error('Il tempo della fotocamera è cambiato. Riavvia la prova.')
+ prev=ts;alive=performance.now();base??=ts
+ if(!frameNo++){
+ meta.width=w;meta.height=h
+ put('source',w+' × '+h);put('meta','Fotocamera · '+(cfg.frameRate?fmt(cfg.frameRate,1)+' fps dichiarati':'fps non dichiarati')+' · '+(method==='video'?'tempo video':'tempo stimato'))
+ }
+ const a0=performance.now(),sw=Math.min(w,h*W/H),sh=Math.min(h,w*H/W)
+ ctx.drawImage(video,(w-sw)/2,(h-sh)/2,sw,sh,0,0,W,H)
+ let src=ctx.getImageData(0,0,W,H).data,a=new Uint8Array(PIX)
+ for(let j=0,k=0;j<PIX;j++,k+=4)a[j]=(77*src[k]+150*src[k+1]+29*src[k+2])>>8
+ processFrame(ts-base,a);loadMs+=performance.now()-a0;loadCount++
+ }
+ schedule()
+ }catch(e){fail(id,e)}
+ }
+ stall=setInterval(()=>{if(id===epoch&&performance.now()-alive>6000)fail(id,Error('Il flusso video è fermo. Riprova a 30 fps.'))},1500)
+ schedule()
+ }catch(e){fail(id,e)}
+}
+$('stop').onclick=()=>finish()
+$('clear').onclick=()=>{if(!active){reset();put('message','Sessione azzerata. Avvia la fotocamera.')}} 
+$('save').onclick=()=>{
+ if(!s||active)return
+ const blob=new Blob([JSON.stringify({settings:meta,meanWorkMs:loadCount?+(loadMs/loadCount).toFixed(2):null,...s.summary()},null,2)],{type:'application/json'})
+ const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='golf-live-'+meta.source+'-'+meta.requested+'fps-'+Date.now()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),40000)
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)finish('In pausa. Riavvia la fotocamera per una nuova sessione.')})
+window.addEventListener('pagehide',()=>{if(active)finish();reset()})
+
+</script></body></html>
