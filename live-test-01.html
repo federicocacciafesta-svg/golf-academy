@@ -2,7 +2,7 @@
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b201d"><meta name="color-scheme" content="dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src blob:; style-src 'unsafe-inline'; media-src blob:; img-src data:; connect-src https://cdn.jsdelivr.net https://storage.googleapis.com; form-action 'none'; base-uri 'none'">
-<title>Golf Academy · Live 03 · Fasi dello swing</title>
+<title>Golf Academy · Live 04 · Bacino e asta</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#f5f7f0;background:#0b201d;font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums;--line:#35534c;--sub:#b5cbc3;--green:#99efca}
 main{width:min(1040px,94%);margin:auto;padding-bottom:max(30px,env(safe-area-inset-bottom))}
@@ -56,7 +56,7 @@ header{height:45px}h1{font-size:26px;margin:12px 0 4px}.lead{font-size:14px}.pan
 #liveTrack .went{background:#5eaf92}
 #liveTrack .now{background:#ffcf77}
 #stage #signal{font-size:15px;box-shadow:0 2px 6px #0002}
-#quick{margin:8px 0;width:100%;font-size:14px;color:var(--green)}
+#quick{white-space:pre-line;text-align:left;line-height:1.55;margin:8px 0;width:100%;font-size:14px;color:var(--green)}
 .layout>div{min-width:0}
 #last{scroll-margin:10px}
 #points{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin:9px 0}
@@ -88,13 +88,35 @@ header{height:45px}h1{font-size:26px;margin:12px 0 4px}.lead{font-size:14px}.pan
 #points button,#points button:nth-child(n+5){grid-column:span 1;font-size:11px}
 #points button canvas{width:45px;height:80px}}
 @media(max-width:355px){#points button,#points small{font-size:10px}#options{font-size:13px}}
+
+#study{background:#0b211e;border-radius:13px;border:1px solid #335149;padding:12px;margin:12px 0}
+#study .tabs,#frames04{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.tabs button{font-size:13px;font-weight:650;padding:7px 3px;letter-spacing:-.1px}
+.tabs button[aria-pressed=true]{background:var(--green);color:#08241c}
+#verdict{font-size:17px;font-weight:620;line-height:1.26;color:#faf8ea;margin:12px 0 5px}
+#basis,#legend04,#shortNote{font-size:12px;line-height:1.48;color:#b9d1c6;display:block}
+#frames04 button{border:1px solid #36554d;overflow:hidden;padding:0 0 6px;font-weight:570;background:#112e29;color:#f7fbef;min-width:0;font-size:13px}
+#frames04 canvas{width:100%;height:auto;display:block;margin-bottom:6px;max-height:270px;object-fit:contain}
+#frames04{margin:10px 0 7px}
+#metrics04{font-size:13px;line-height:1.5;margin:8px 0;color:#ffda92;font-variant-numeric:tabular-nums}
+#moment04{display:flex;gap:6px;margin:8px 0}
+#moment04 button{flex:1;font-size:13px;padding:7px;min-height:39px}
+#moment04 button[aria-pressed=true]{border-color:#ffda92;color:#ffda92}
+#detail04{font-size:12px;color:#ffdc95;margin-bottom:6px}
+#shortBox{padding-top:10px;border-top:1px solid var(--line);margin:10px 0}
+#shortBox button{font-size:13px;min-height:40px;padding:8px}
+#result{color:#ffdc95;font-size:15px;margin-bottom:5px}
+#study button:focus-visible{outline-offset:1px}
+#pending04{display:block;color:#ffdc95;font-size:12px}
+#replay{scroll-margin:88px}
+#last{scroll-margin:8px}
 </style></head>
-<body><main><header>Golf Academy<span>Live &nbsp; / &nbsp; 03</span></header>
-<h1>Le fasi dello swing</h1><p class="lead">Fissa il telefono in verticale dietro le mani, lungo la linea di tiro. Dopo ogni swing puoi rivedere le fasi riconosciute, dall’address al finish.</p>
+<body><main><header>Golf Academy<span>Live &nbsp; / &nbsp; 04</span></header>
+<h1>Bacino e asta in diretta</h1><p class="lead">Fissa il telefono in verticale dietro le mani, lungo la linea di tiro. Dopo ogni swing confronta il bacino con la posizione iniziale e l’asta tra salita e discesa.</p>
 <div class="layout"><div>
 <div id="stage">
 <div id="standby"><svg viewBox="0 0 210 106" aria-hidden="true" fill="none" stroke="#99efca" stroke-width="2.2" stroke-linecap="round"><path d="M56 23V7h22m54 0h22v16m0 60v16h-22m-54 0H56V83" stroke="#63948b"/><circle cx="113" cy="27" r="7"/><path d="M108 35L94 57l-8 29m8-29 12 12 1 17m-4-46 6 13 10 5 19 26h-6M78 87h64"/><circle cx="142" cy="83" r="2" fill="#ffda92" stroke="none"/></svg>
-<p>Inquadra un solo golfista destro, piedi e bastone compresi. Uno sfondo chiaro e uniforme aiuta a vedere l’asta.</p></div>
+<p>Inquadra un solo golfista destro, piedi e bastone compresi. Lascia visibile il profilo dei fianchi. Un fondale chiaro aiuta a seguire l’asta.</p></div>
 <video id="video" muted autoplay playsinline hidden></video><canvas id="simulation" width="360" height="640" hidden></canvas>
 <canvas id="skeleton" width="360" height="640" aria-hidden="true"></canvas><div id="signal" hidden></div><div id="flash" hidden></div></div>
 <div id="liveTrack" hidden aria-hidden="true"><i id="track0"></i><i id="track1"></i><i id="track2"></i><i id="track3"></i><i id="track4"></i><i id="track5"></i><i id="track6"></i></div><div id="banner" role="status"></div>
@@ -114,6 +136,18 @@ header{height:45px}h1{font-size:26px;margin:12px 0 4px}.lead{font-size:14px}.pan
 <section class="panel" id="last" hidden>
 <div class="row"><h2 id="swingTitle">Ultimo swing</h2><span id="phaseCount"></span></div>
 <div id="timing"><div><small>Inizio → top</small><b id="upTime">—</b></div><div><small>Top → passaggio</small><b id="downTime">—</b></div></div>
+<div id="study">
+<div class="tabs" role="group" aria-label="Analisi dell’ultimo swing">
+<button id="hipTab" aria-pressed="true">Early extension</button><button id="clubTab" aria-pressed="false">Shallowing</button></div>
+<small id="pending04"></small>
+<p id="verdict"></p><small id="basis"></small>
+<div id="moment04"><button id="targetTop">Top</button><button id="targetDown">Discesa</button><button id="targetPass">Passaggio</button></div>
+<div id="frames04">
+<button id="leftGo"><canvas id="left04" width="270" height="310" aria-hidden="true"></canvas><span id="leftLabel"></span></button>
+<button id="rightGo"><canvas id="right04" width="270" height="310" aria-hidden="true"></canvas><span id="rightLabel"></span></button>
+</div>
+<p id="metrics04"></p><small id="legend04"></small>
+</div>
 <small id="hint">Tocca una fase per rivederla. Tempi dall’avvio del gesto.</small>
 <div id="points" role="group" aria-label="Fasi stimate"><button id="jump0" disabled><canvas width="90" height="160" id="thumb0" aria-hidden="true"></canvas>Address<small id="ms0">—</small></button><button id="jump1" disabled><canvas width="90" height="160" id="thumb1" aria-hidden="true"></canvas>Salita<small id="ms1">—</small></button><button id="jump2" disabled><canvas width="90" height="160" id="thumb2" aria-hidden="true"></canvas>Top<small id="ms2">—</small></button><button id="jump3" disabled><canvas width="90" height="160" id="thumb3" aria-hidden="true"></canvas>Discesa<small id="ms3">—</small></button><button id="jump4" disabled><canvas width="90" height="160" id="thumb4" aria-hidden="true"></canvas>Passaggio<small id="ms4">—</small></button><button id="jump5" disabled><canvas width="90" height="160" id="thumb5" aria-hidden="true"></canvas>Uscita<small id="ms5">—</small></button><button id="jump6" disabled><canvas width="90" height="160" id="thumb6" aria-hidden="true"></canvas>Finish<small id="ms6">—</small></button></div>
 <small id="phaseWarning"></small>
@@ -121,11 +155,18 @@ header{height:45px}h1{font-size:26px;margin:12px 0 4px}.lead{font-size:14px}.pan
 <div id="cue"></div>
 <canvas id="replay" width="360" height="640"></canvas>
 <input type="range" id="slider" aria-label="Fotogramma dell’ultimo swing" min="0" max="0" value="0">
-<div class="buttons"><button id="prev" aria-label="Fotogramma precedente">◀</button><button id="slow">Rallentatore</button><button id="next" aria-label="Fotogramma successivo">▶</button></div><div class="row"><button id="seekPose">Prossima posa</button><small id="poseFrame"></small></div><small id="detail"></small><p id="result"></p>
-<div id="bDetail" hidden><div id="bResult"></div><div class="row"><small>Busto visibile / analisi</small><b id="torsoResult"></b></div><div class="row"><small>Busto · inizio → picco</small><b id="tiltResult"></b></div><div class="row"><small>Asse e polso</small><b id="axisResult"></b></div><div class="row"><small>Δ shaft con riscontro</small><b id="jointResult"></b></div></div>
+<div class="buttons"><button id="prev" aria-label="Fotogramma precedente">◀</button><button id="slow">Rallentatore</button><button id="next" aria-label="Fotogramma successivo">▶</button></div><div class="row"><button id="seekPose">Prossima posa</button><small id="poseFrame"></small></div><small id="detail"></small><div id="shortBox"><div class="row"><span class="tag">Asta · tratto in discesa</span><button id="toSeries">Vedi traccia</button></div><p id="result"></p><small id="shortNote"></small></div>
+<div id="bDetail" hidden><div id="bResult"></div><div class="row"><small>Busto visibile / analisi</small><b id="torsoResult"></b></div><div class="row"><small>Busto · inizio → picco</small><b id="tiltResult"></b></div><div class="row"><small>Asse e polso</small><b id="axisResult"></b></div><div class="row"><small>Variazione con riscontro</small><b id="jointResult"></b></div></div>
 </section>
 <section class="panel"><h2>Resoconto</h2><div id="list"><small>Nessun colpo rilevato.</small></div><div class="buttons"><button id="save" disabled>Esporta dati</button><button id="clear" disabled>Azzera</button></div><small id="privacy">Le immagini restano nella memoria di questa scheda. L’esportazione include tempi, misure, indicatori e impostazioni. Azzera per eliminare anche l’ultimo replay.</small></section>
 </div></div>
+<details><summary>Early extension · come leggere il confronto</summary>
+<p>Usa una camera fissa dietro le mani, senza immagine specchiata. Per questa prova con golfista destro la palla deve essere a destra del corpo nello schermo. Il sistema confronta il profilo posteriore del bacino e il centro delle anche con le mediane iniziali. Le percentuali sono riferite alla lunghezza del busto in proiezione all’address. Il segno positivo indica uno spostamento verso la palla.</p>
+<p>Segnaliamo un possibile anticipo solo se in discesa e al passaggio avanzano sia il profilo (almeno 8%) sia il centro delle anche (almeno 4%), e l’avanzamento rispetto al top è confermato al passaggio. Le soglie sono sperimentali. Rotazione, abbigliamento, inquadratura e stime della posa possono alterare i risultati. Un esito senza segnale non esclude un problema tecnico. Se il contorno è incerto o lo sfondo non permette il controllo di stabilità, manca la misura.</p></details>
+<details><summary>Shallowing · due confronti diversi</summary>
+<p>Il confronto tra salita e discesa usa lo stesso polso a una quota simile rispetto alle spalle. La differenza ammessa è l’8% della lunghezza del busto di ciascuna posa. Gli angoli indicano quanto è inclinata l’asta rispetto all’orizzontale nel video. Calcoliamo l’angolo in salita meno quello in discesa. Un valore positivo indica un’asta proiettata più piatta al ritorno.</p>
+<p>La variazione breve confronta il primo e l’ultimo fotogramma di una terna in discesa. Può avere segno opposto al confronto tra salita e discesa. Il tratto può cominciare dopo il top. Nessuna delle due misure ricostruisce istanti invisibili o il piano tridimensionale. Verifica le linee prima di interpretare i dati.</p>
+<p>Quando è attivo il riconoscimento del corpo, il sistema può riesaminare fino a nove fotogrammi locali durante la pausa tra gli swing. I tempi dipendono dal dispositivo. Le immagini non sono incluse nel resoconto esportato.</p></details>
 <details><summary>Come leggere le sette fasi</summary>
 <p>In diretta vedi una stima provvisoria. Il rallentamento in salita indica che ti avvicini al top. La fase può cambiare quando arrivano nuovi fotogrammi. La sequenza resta nel replay solo dopo il riconoscimento del gesto completo.</p>
 <p>Nel replay, ogni miniatura porta a un fotogramma reale. L’address è la posizione di quiete prima dell’avvio. La salita è un punto intermedio del movimento verso l’alto. Per il top cerchiamo il rallentamento seguito dalla ripresa del movimento. In discesa possono aiutare i polsi e la linea dell’asta. Il passaggio è il picco di movimento nella zona bassa, senza verifica del contatto con la pallina. L’uscita è la prima decelerazione successiva. Il finish richiede che la zona del gesto si stabilizzi.</p>
@@ -133,13 +174,13 @@ header{height:45px}h1{font-size:26px;margin:12px 0 4px}.lead{font-size:14px}.pan
 <details><summary>Come leggere il corpo e il bastone</summary>
 <p>Attendi che compaia “Corpo in quadro” o “Busto visibile” prima del primo swing. “Pronto” si riferisce alla stabilità dell’immagine. Il modello lavora a una frequenza indipendente dalla fotocamera. Se il caricamento fallisce, il conteggio e il replay restano disponibili. Per confrontare le prestazioni, avvia una seconda sessione con “Analisi corpo” disattivata.</p>
 <p>L’angolo del busto è la deviazione dalla verticale della linea tra il centro delle anche e il centro delle spalle nel video. Il valore iniziale è la mediana delle pose da 250 ms prima a 70 ms dopo l’avvio del movimento, con almeno due letture. Il picco è il massimo del movimento rilevato, non l’impatto. Serve una posa entro 80 ms. La sequenza del polso richiede che lo stesso polso passi da sotto le spalle a sopra e poi di nuovo sotto.</p>
-<p>Nel replay i punti sono mostrati solo sul fotogramma effettivamente analizzato. In arancione vedi singoli candidati, in verde acqua una sequenza che supera i controlli di continuità. Il sistema può riesaminare in grigio i fotogrammi del top, della discesa, del passaggio e dell’asta. Per mostrare una variazione con riscontro, in tutte le immagini della sequenza valida serve un polso vicino al prolungamento della linea. La compatibilità geometrica non garantisce di aver individuato il bastone. Le misure sono sperimentali e bidimensionali.</p>
+<p>Nel replay i punti sono mostrati solo sul fotogramma effettivamente analizzato. In arancione vedi singoli candidati e in verde acqua una terna. Nel confronto a quota simile, l’oro indica la salita e l’azzurro la discesa. Il sistema può riesaminare i fotogrammi chiave in grigio. Per mostrare una variazione con riscontro, in tutte le immagini della sequenza valida serve un polso vicino al prolungamento della linea. La compatibilità geometrica non garantisce di aver individuato il bastone. Le misure sono sperimentali e bidimensionali.</p>
 <p>La libreria e il modello provengono da jsDelivr e Google. Se vuoi provare il solo movimento senza questi download, disattiva “Analisi corpo” prima dell’avvio. L’esportazione contiene tempi, misure, indicatori e impostazioni, senza immagini né coordinate dei punti.</p></details>
 <details><summary>Come fare la prima prova</summary><p>Apri la pagina in Safari e consenti la fotocamera posteriore. Inquadra corpo e bastone, poi mantieni il telefono fermo. Quando appare «Pronto» fai uno swing completo, mantieni il finale per un secondo e torna all’address. Attendi di nuovo «Pronto». Per confrontare le frequenze, prova cinque swing a 60 fps richiesti, termina, esporta e ripeti a 30 fps. Il nuovo avvio sostituisce la sessione precedente.</p><p>La voce è facoltativa. Se il dispositivo dispone di una voce italiana locale, sentirai un avviso quando il sistema è pronto e dopo ogni movimento rilevato. Lascia la pagina visibile e lo schermo acceso. La prova si arresta passando a un’altra app.</p></details>
 <details><summary>Cosa misura questa prova</summary><p>Il programma conserva in memoria gli ultimi 3,1 secondi, fino a 200 immagini in scala di grigi a 360 × 640. Conserva anche l’ultimo replay, esteso di un massimo di 720 ms per cercare il finish, fino a 240 immagini. Usa le differenze tra fotogrammi per cercare quiete, salita e movimento rapido. «Pronto» indica quiete della scena. Persone sullo sfondo, movimenti del telefono e gesti simili possono produrre errori. Il conteggio non conferma il contatto con la pallina.</p>
-<p>Cerca lo shaft come un tratto sottile e scuro davanti a uno sfondo chiaro, nel breve intervallo intorno al picco di movimento. Mostra una stima solo se trova almeno tre tratti compatibili. Il segno positivo indica un’asta che diventa più piatta rispetto all’orizzontale nel video. Impatto, velocità della palla e movimento 3D restano fuori dalla prova. Controlla la linea sul replay prima di interpretare i dati.</p>
+<p>Cerca lo shaft come un tratto sottile, anche quando il contrasto cambia. Mostra la variazione breve solo per tre campioni compatibili. Il segno positivo indica un’asta che diventa più piatta rispetto all’orizzontale nel video. Impatto, velocità della palla e movimento 3D restano fuori dalla prova. Controlla la linea sul replay prima di interpretare i dati.</p>
 <p>Gli fps ricevuti sono calcolati sui timestamp dei fotogrammi elaborati, in una finestra di 1,8 secondi. La frequenza richiesta può differire dalla frequenza comunicata dalla fotocamera e da quella elaborata. Le pause sono intervalli sopra 55 ms, non un conteggio esatto dei fotogrammi persi.</p></details>
-<footer>Golf Academy · Prova sperimentale live 03 · Elaborazione sul dispositivo · Nessun microfono</footer>
+<footer>Golf Academy · Prova sperimentale live 04 · Elaborazione sul dispositivo · Nessun microfono</footer>
 </main><script>
 const W=360,H=640,PIX=W*H
 function small(a){
@@ -233,7 +274,7 @@ function evaluate(frames,event){
  if(f.t<event.burst-72||f.t>event.peak+40||f.t-last<25)continue
  last=f.t
  const a=shaft(f.a)
- if(a)f.proposal={...a,t:f.t}
+ if(a)f.seedLine=f.proposal={...a,t:f.t}
  if(!a){current=[];continue}
  const prev=current.at(-1),d=prev?f.t-prev.t:0
  if(prev&&(d>55||Math.abs(a.deg-prev.deg)>17||a.line[3]+30<prev.line[3]))current=[]
@@ -341,7 +382,7 @@ function paintBody(c,b){
   c.beginPath();c.arc(...p[j],j===15||j===16?4.7:3,0,Math.PI*2);c.fillStyle=j===15||j===16?'#ff99b9':'#f3fcff';c.fill();c.strokeStyle='#163a3f';c.lineWidth=1.2;c.stroke()
  }
 }
-if(typeof module!=='undefined')module.exports={extractPose,checkAxis,bodyStats,paintBody}
+if(typeof module!=='undefined')module.exports={rounded,extractPose,checkAxis,bodyStats,paintBody}
 
 // Frame timestamps use the video clock in milliseconds. References are never inputs.
 const phaseKeys=['address','up','top','down','pass','out','finish']
@@ -423,6 +464,7 @@ function assessPhases(r){
   put('address',low||on.address,low?'wrist':'motion')
  }else miss('address','noStill')
  const region=topRegion(samples,e),top=region?.turn
+ clearAxes(r)
  const upper=samples.filter(f=>f.t>=e.start&&f.t<(region?.valley??e.burst)&&f.motion.m>30)
  const high=upper.length?Math.min(...upper.map(f=>f.motion.cy)):null
  const pass=phaseNear(samples,e.peak)
@@ -441,9 +483,10 @@ function assessPhases(r){
   const span=samples.filter(g=>g.t>f.t+32&&g.t<e.peak-32)
   const falling=span.filter(g=>g.motion.cy>high+4&&g.motion.m>=.3*e.score)
   if(lowZone&&falling.length&&sampleGap(samples,f.t,e.peak)<=82){
+   refineAxes(r,f,pass)
    let mid=(f.t+e.peak)/2
    let shafts=falling.filter(g=>r.axes.some(q=>q.t===g.t))
-   let checked=shafts.filter(g=>g.body&&checkAxis(g.body,g.proposal.line))
+   let checked=shafts.filter(g=>g.body&&checkAxis(g.body,g.downLine.line))
    let wrist=falling.filter(g=>[16,15].some(j=>{
     let h=wristHeight(g,j),h0=wristHeight(f,j)
     return h!=null&&h0!=null&&h<h0-.18
@@ -524,7 +567,349 @@ class PhaseTracker{
   return this.exitSeen?'out':this.passSeen?'pass':'down'
  }
 }
-if(typeof module!=='undefined')module.exports={phaseKeys,phaseLabels,PhaseTracker,assessPhases,stableFinish}
+if(typeof module!=='undefined')module.exports={wristHeight,phaseNear,phaseKeys,phaseLabels,PhaseTracker,assessPhases,stableFinish}
+
+// Candidates from thin dark or light ridges. Only pixel measurements enter the line fit.
+function traceRidge(a,hand=null){
+ const pts=[]
+ const xmax=hand?Math.min(295,Math.ceil(hand[0]+28)):260
+ const ymax=hand?Math.min(405,Math.ceil(hand[1]+13)):385
+ const ymin=hand?Math.max(7,Math.floor(hand[1]-230)):7
+ for(let y=ymin;y<ymax;y++)for(let x=6;x<xmax;x++){
+  const j=y*W+x,p=a[j],l=a[j-4],r=a[j+4]
+  const dark=p<=a[j-1]&&p<a[j+1]&&l-p>=12&&r-p>=12
+  const light=p>=a[j-1]&&p>a[j+1]&&p-l>=11&&p-r>=11
+  if(!dark&&!light)continue
+  let dl=Math.abs(p-l),dr=Math.abs(p-r)
+  if(Math.abs(l-r)>Math.min(dl,dr)*1.3+11)continue
+  const v=dark?1:-1
+  if(Math.min(v*(a[j-3]-p),v*(a[j+3]-p))<7)continue
+  const slope=a[j-1]+a[j+1]-2*p
+  const u=x+(a[j-1]-a[j+1])/(2*slope)
+  pts.push({x:u,y,sky:dark&&Math.min(l,r)>103,light})
+  if(pts.length>4800)return null
+ }
+ if(pts.length<22)return null
+ let best=0,S=0,B=0
+ const votes=new Uint16Array(1024)
+ for(let s=.015;s<=1.57;s+=.015){
+  votes.fill(0)
+  for(const p of pts)votes[Math.round(p.x-s*p.y)+665]++
+  const center=hand?Math.round(hand[0]-s*hand[1])+665:0
+  const limit=hand?Math.ceil(24*Math.hypot(1,s)):0
+  for(let i=hand?Math.max(1,center-limit):1,z=hand?Math.min(1022,center+limit):1022;i<=z;i++){
+   let n=votes[i-1]+votes[i]+votes[i+1]
+   if(n>best){best=n;S=s;B=i-665}
+  }
+ }
+ if(best<22)return null
+ let line,err,support
+ for(let step=0;step<3;step++){
+  let runs=[[]],dist=step===0?2.45:1.55
+  for(let p of pts){
+   if(Math.abs(p.x-S*p.y-B)>dist)continue
+   let r=runs.at(-1),q=r.at(-1)
+   if(q&&p.y===q.y){
+    if(Math.abs(p.x-S*p.y-B)<Math.abs(q.x-S*q.y-B))r[r.length-1]=p
+    continue
+   }
+   if(q&&p.y-q.y>11)runs.push([])
+   runs.at(-1).push(p)
+  }
+  support=runs.sort((a,b)=>b.length-a.length)[0]
+  if(support.length<22)return null
+  let mx=0,my=0,xy=0,yy=0
+  for(let p of support){mx+=p.x;my+=p.y}
+  mx/=support.length;my/=support.length
+  for(let p of support){xy+=(p.x-mx)*(p.y-my);yy+=(p.y-my)**2}
+  S=xy/yy;B=mx-S*my
+  let y0=support[0].y,y1=support.at(-1).y
+  line=[y0*S+B,y0,y1*S+B,y1]
+  err=Math.sqrt(support.reduce((sum,p)=>sum+(p.x-S*p.y-B)**2,0)/support.length)
+ }
+ const span=line[3]-line[1],sky=support.filter(p=>p.sky).length
+ const light=support.filter(p=>p.light).length
+ const secondary=light>22&&sky>=7&&support.length>=38&&span>=57
+ if(S<0||S>1.61||span<26||support.length/span<(secondary ? .51:.58)||err>(secondary ? .88:.78)||(!secondary&&sky<16))return null
+ const deg=Math.atan2(1,S)*180/Math.PI
+ return {line,deg,err,span,sky,light,n:support.length,method:hand?'wrist':'contrast'}
+}
+if(typeof module!=='undefined')module.exports={traceRidge}
+// When the trunk is visible, the upper tip must clear the shoulder band.
+// A line on a shirt can also pass very close to a wrist.
+function validRidge(f,q){
+ if(!q||q.n<32||q.span<32||q.err>.78)return false
+ if(q.sky<24&&!(q.light>=36&&q.n>=60&&q.err<=.66))return false
+ let b=f.body
+ if(b){
+  if(q.line[1]>b.shoulder[1]-.38*b.trunk)return false
+  if(b.wrists&&!wristFit(f,q))return false
+ }
+ return true
+}
+function wristFit(f,q,side){
+ const b=f.body
+ if(!b||!q)return false
+ const [x,y,a,z]=q.line,dx=a-x,dy=z-y,len=Math.hypot(dx,dy)
+ return (side?[side]:[16,15]).some(j=>{
+  if(!b.p[j])return false
+  const [u,v]=b.p[j]
+  let off=Math.abs((u-a)*dy-(v-z)*dx)/len,run=((u-a)*dx+(v-z)*dy)/len
+  return off<=.20*b.trunk&&run>=-.32*b.trunk&&run<=1.35*b.trunk&&v-y>.35*b.trunk
+ })
+}
+function measuredLine(f,ascending=false){
+ const name=ascending?'upLine':'downLine',key=ascending?'upPose':'downPose'
+ if(f[name]!==undefined&&f[key]===f.body)return f[name]
+ f[key]=f.body
+ const hand=f.body?.p[16]||f.body?.p[15]
+ let q=traceRidge(f.a,hand)
+ if(!validRidge(f,q))q=null
+ if(q&&!ascending&&f.seedLine&&Math.abs(q.deg-f.seedLine.deg)>6)q=null
+ f[name]=q?{...q,t:f.t}:null
+ return f[name]
+}
+function linkOK(a,b){
+ return !!a&&!!b&&b.t>a.t&&b.t-a.t<=55&&Math.abs(b.deg-a.deg)<=17&&b.line[3]+30>=a.line[3]
+}
+function seriesOK(batch,frames){
+ const [a,b,c]=batch
+ if(!a||!b||!c||c.line[3]-a.line[3]<12||Math.min(b.t-a.t,c.t-b.t)<24||Math.max(b.t-a.t,c.t-b.t)>55)return false
+ if(batch.filter(q=>q.sky>=28&&q.span>=38).length<2)return false
+ if(linkOK(a,b)&&linkOK(b,c))return true
+ // Allow one faster angular step only with three same-wrist checks and a descending wrist.
+ if(Math.max(Math.abs(a.deg-b.deg),Math.abs(b.deg-c.deg))>20||!(linkOK(a,b)||linkOK(b,c)))return false
+ if(batch.some(q=>q.n<45||q.err>.7))return false
+ return [16,15].some(j=>frames.every((f,k)=>wristFit(f,batch[k],j)&&(k===0||f.body.p[j][1]>frames[k-1].body.p[j][1]+4)))
+}
+function clearAxes(r){
+ r.axes=[];r.series=[];r.follow=[]
+ Object.assign(r.info,{series:[],changeDeg:null,spanMs:null})
+}
+function refineAxes(r,top,pass){
+ clearAxes(r)
+ if(!top||!pass)return
+ const scan=r.clip.filter(f=>f.motion&&f.t>=top.t+23&&f.t>=r.info.burst-120&&f.t<pass.t-15)
+ const q=scan.map(f=>measuredLine(f))
+ r.follow=scan
+ let all=q.filter(Boolean),chosen=[]
+ for(let i=0;i<scan.length-2;i++){
+  const group=q.slice(i,i+3)
+  if(seriesOK(group,scan.slice(i,i+3))){chosen=group;break}
+ }
+ r.series=chosen
+ // Keep pairs as possible hand-height comparisons. Never fill a missing segment.
+ r.axes=chosen.length?chosen:all.filter((v,i)=>linkOK(all[i-1],v)||linkOK(v,all[i+1])||v.n>=55&&v.sky>=34)
+ const e=r.info
+ if(chosen.length){
+  e.series=chosen.map(q=>({ms:Math.round(q.t),deg:+q.deg.toFixed(2)}))
+  e.changeDeg=+(chosen[0].deg-chosen[2].deg).toFixed(2)
+  e.spanMs=Math.round(chosen[2].t-chosen[0].t)
+ }
+}
+function descentPair(r){
+ for(let i=0;i<r.axes.length-1;i++){
+  const a=r.axes[i],b=r.axes[i+1]
+  if(!linkOK(a,b))continue
+  let f=r.clip.find(f=>f.t===a.t),g=r.clip.find(f=>f.t===b.t)
+  for(const j of [16,15]){
+   if(!wristFit(f,a,j)||!wristFit(g,b,j))continue
+   const h=wristHeight(f,j),next=wristHeight(g,j)
+   if(h<-.28||h>.75||next>h-.07)continue
+   return {f,g,a,b,j,h}
+  }
+ }
+ return null
+}
+function ascentCandidates(r,desc){
+ const p=r.info.phases
+ let top=r.clip[p.markers.top?.frame]
+ if(!desc||!top)return []
+ return r.clip.filter(f=>f.t>p.originMs+80&&f.t<top.t-100&&f.body?.p[desc.j])
+}
+function heightMatch(r){
+ r.comparison=null
+ const desc=descentPair(r)
+ if(!desc)return {state:'noPair'}
+ let up=ascentCandidates(r,desc)
+ const err=f=>Math.abs(wristHeight(f,desc.j)-desc.h)
+ let candidates=up.filter(f=>err(f)<=.08).sort((a,b)=>err(a)-err(b)).slice(0,4)
+ for(let f of candidates){
+  const u=measuredLine(f,true)
+  if(!u||!wristFit(f,u,desc.j)||u.n<40||u.sky<22||!staticView(f,desc.f))continue
+  const nearby=r.clip.filter(g=>g.motion&&Math.abs(g.t-f.t)<=55&&g!==f&&g.t<desc.f.t-120)
+  const stable=nearby.some(g=>{
+   const line=measuredLine(g,true)
+   return line&&line.n>=35&&Math.abs(line.deg-u.deg)<10
+  })
+  if(!stable)continue
+  r.comparison={up:f,down:desc.f,upLine:u,downLine:desc.a}
+  const index=f=>r.clip.indexOf(f)
+  return {state:'paired',wrist:desc.j===16?'R':'L',up:index(f),down:index(desc.f),heightGapPct:rounded(err(f)*100),upDeg:rounded(u.deg),downDeg:rounded(desc.a.deg),differenceDeg:rounded(u.deg-desc.a.deg)}
+ }
+ return {state:'height'}
+}
+if(typeof module!=='undefined')module.exports={traceRidge,validRidge,wristFit,measuredLine,linkOK,seriesOK,clearAxes,refineAxes,descentPair,ascentCandidates,heightMatch}
+// Sparse body inference leaves missing poses. Spend the post-event budget on real frames.
+// Interpolation selects a frame to inspect. It never supplies a joint or an angle.
+function nextReview(r){
+ const p=r.info.phases,origin=p.originMs
+ const at=k=>r.clip[p.markers[k]?.frame]
+ const start=r.clip.filter(f=>Math.round(f.t)<origin&&f.t>=origin-240)
+ const seen=start.filter(f=>f.body&&f.edge)
+ const need=seen.length<2||seen.at(-1).t-seen[0].t<48
+ const avail=start.filter(f=>!f.examined)
+ const far=avail.filter(f=>!seen.length||seen.some(a=>Math.abs(f.t-a.t)>=48))
+ const anchors=need?[phaseNear(far,origin-65),phaseNear(far,origin-193)]:[]
+ const seq=r.axes.map(q=>r.clip.find(f=>f.t===q.t))
+ const tasks=[at('pass'),at('top'),at('down'),...seq,...anchors]
+ const next=tasks.find(f=>f&&!f.examined)
+ if(next)return next
+ if(!r.info.shallow||r.info.shallow.state!=='paired'){
+  const desc=descentPair(r)
+  if(desc){
+   const {j,h}=desc
+   let up=ascentCandidates(r,desc)
+   const guesses=[]
+   for(let i=1;i<up.length;i++){
+    let a=up[i-1],b=up[i],lo=wristHeight(a,j),hi=wristHeight(b,j)
+    if(hi>lo&&hi>=h&&lo<=h&&b.t-a.t<320)guesses.push(a.t+(h-lo)*(b.t-a.t)/(hi-lo))
+   }
+   if(!guesses.length&&up.length)guesses.push(up.reduce((a,b)=>Math.abs(wristHeight(a,j)-h)<Math.abs(wristHeight(b,j)-h)?a:b).t)
+   const targets=r.clip.filter(f=>!f.examined&&f.t<at('top').t-100&&f.t>origin+80)
+   for(let t of guesses){
+    const target=phaseNear(targets,t)
+    if(target&&Math.abs(target.t-t)<=115)return target
+   }
+  }
+ }
+ if(seq.length<2&&r.follow.length){
+  let candidate=phaseNear(r.follow.filter(f=>!f.examined),at('down')?.t??r.info.burst)
+  if(candidate)return candidate
+ }
+ return null
+}
+function analyze04(r){
+ r.info.early=pelvis(r)
+ r.info.shallow=heightMatch(r)
+ r.info.body=bodyStats(r)
+}
+if(typeof module!=='undefined')Object.assign(module.exports,{nextReview,analyze04})
+
+const medianOf=values=>{
+ const a=values.slice().sort((x,y)=>x-y),n=a.length
+ return n?(a[Math.floor(n/2)]+a[Math.floor((n-1)/2)])/2:null
+}
+// Posterior silhouette, for a right-handed down-the-line view, ball to image right.
+// Require a consistent edge across several scan lines. The edge can be dark or light.
+function rearEdge(f){
+ const b=f?.body
+ if(!b)return null
+ const [x,y]=b.hip,L=b.trunk,left=Math.round(x-.70*L),right=Math.round(x-.17*L)
+ if(left<6||right>=W-8||y<.25*L||y>H-.25*L)return null
+ const out=[]
+ for(let i=-6;i<=6;i++){
+  const row=Math.round(y+i*.025*L)
+  let best=null,score=0
+  for(let u=left;u<=right;u++){
+   const j=row*W+u,g=f.a
+   const contrast=(g[j-3]+g[j-2]+g[j-1]-g[j+1]-g[j+2]-g[j+3])/3
+   const near=g[j-1]-g[j+1]
+   if(Math.abs(contrast)<26||Math.sign(contrast)*near<13)continue
+   const far=g[j-6]-g[j+6]
+   if(far*Math.sign(contrast)<18)continue
+   const v=Math.abs(contrast)+Math.abs(near)*.6+Math.min(90,Math.abs(far))*.35
+   if(v>score){best={u,row,sign:Math.sign(contrast)};score=v}
+  }
+  if(best)out.push(best)
+ }
+ const sign=Math.sign(out.reduce((v,p)=>v+p.sign,0))
+ const col=out.filter(p=>p.sign===sign),mid=medianOf(col.map(p=>p.u))
+ const fit=col.filter(p=>Math.abs(p.u-mid)<.055*L)
+ if(fit.length<7||fit.at(-1).row-fit[0].row<.13*L)return null
+ return {x:medianOf(fit.map(p=>p.u)),y:medianOf(fit.map(p=>p.row)),sign}
+}
+// Check stability using independent textured strips near the frame borders.
+function staticView(base,f){
+ if(!base||!f)return false
+ if(base===f)return true
+ if(f.viewBase===base)return f.viewResult
+ const a=base.a,b=f.a,ids=[]
+ for(let y=116;y<H-16;y+=6)for(let x=14;x<=44;x+=6)for(let u of [x,W-1-x]){
+  let j=y*W+u
+  if(Math.abs(a[j+2]-a[j-2])+Math.abs(a[j+2*W]-a[j-2*W])>=28)ids.push(j)
+ }
+ let err=Infinity,shift=0
+ if(ids.length>=22){
+  const cost=d=>{let v=0;for(let j of ids)v+=Math.min(36,Math.abs(a[j]-b[j+d]));return v/ids.length}
+  let zero=cost(0);err=zero
+  if(zero>3)for(let dy=-6;dy<=6;dy++)for(let dx=-7;dx<=7;dx++){
+   let c=cost(dy*W+dx)
+   if(c<err){err=c;shift=Math.hypot(dx,dy)}
+  }
+  if(zero-err<1.6)shift=0
+ }
+ f.viewBase=base;f.viewResult=ids.length>=22&&err<=14&&shift<3
+ return f.viewResult
+}
+function pelvis(r){
+ const {clip,info}=r,p=info.phases,origin=p.originMs
+ const fail=reason=>({state:'unknown',reason})
+ r.guide=null
+ if(!clip.some(f=>f.body))return fail('pose')
+ if(!p.markers.address)return fail('start')
+ const at=k=>clip[p.markers[k]?.frame]
+ const top=at('top'),down=at('down'),pass=at('pass')
+ if(!top||!down||!pass)return fail('phases')
+ const usable=clip.filter(f=>f.body&&f.t>=origin-260&&f.t<=pass.t)
+ for(let f of usable)if(f.edge===undefined)f.edge=rearEdge(f)
+ const start=usable.filter(f=>Math.round(f.t)<origin&&f.edge)
+ if(start.length<2||start.at(-1).t-start[0].t<48)return fail('start')
+ const med=fn=>medianOf(start.map(fn))
+ const L=med(f=>f.body.trunk),x0=med(f=>f.edge.x),h0=med(f=>f.body.hip[0])
+ if(med(f=>f.body.shoulder[0]-f.body.hip[0])<L*.18)return fail('angle')
+ const sign=med(f=>f.edge.sign)
+ if(!sign||start.some(f=>Math.abs(f.edge.x-x0)>.045*L||Math.abs(f.body.hip[0]-h0)>.065*L))return fail('unstable')
+ const base=phaseNear(start,at('address').t)
+ const right=f=>f.edge?.sign===sign&&f.body.trunk/L>.62&&f.body.trunk/L<1.32
+ const near=(t,limit,min=-Infinity,max=Infinity)=>phaseNear(usable.filter(f=>f.t>min&&f.t<=max&&Math.abs(f.t-t)<=limit&&right(f)),t)
+ const a=near(top.t,62),d=near(down.t,55,top.t+15,pass.t-30),z=near(pass.t,48,down.t)
+ if(!a||!d||!z||z.t-d.t<24||d.t-a.t<24)return fail('samples')
+ if(![a,d,z].every(f=>staticView(base,f)))return fail('camera')
+ const get=f=>({frame:clip.indexOf(f),rear:rounded(100*(f.edge.x-x0)/L),center:rounded(100*(f.body.hip[0]-h0)/L),ms:Math.round(f.t-origin)})
+ const values=[base,a,d,z].map(get),[initial,peak,low,end]=values
+ const advance=u=>u.rear>=8&&u.center>=4
+ const progressed=u=>u.rear-peak.rear>=4&&u.center-peak.center>=2
+ let state='quiet'
+ if([low,end].every(advance)&&progressed(end)&&low.rear>peak.rear)state='possible'
+ else if(advance(peak)&&advance(end))state='earlier'
+ else if([low,end].some(u=>u.rear>=8||u.center>=8))state='mixed'
+ r.guide={base,x0,L,sign,values}
+ return {state,initial,top:peak,down:low,pass:end}
+}
+if(typeof module!=='undefined')module.exports={pelvis,rearEdge,staticView}
+
+function line04(c,x,y,u,v,col,width=2){
+ c.beginPath();c.moveTo(x,y);c.lineTo(u,v)
+ c.strokeStyle='#071715cf';c.lineWidth=width+2;c.stroke()
+ c.strokeStyle=col;c.lineWidth=width;c.stroke()
+}
+function dot04(c,x,y,col,r){
+ c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=col;c.fill();c.strokeStyle='#08241c';c.lineWidth=1.5;c.stroke()
+}
+function drawHip04(c,r,f){
+ const g=r.guide
+ if(!g||!g.values.some(z=>r.clip[z.frame]===f)||!f.edge)return
+ let {x0,L,base}=g,[x,y]=f.body.hip
+ const y0=base.body.hip[1]
+ c.save();c.setLineDash([6,4]);line04(c,x0,y0-.7*L,x0,y0+.7*L,'#88ffd2',1.8);c.restore()
+ dot04(c,x,y,'#bba7ff',4.2)
+ dot04(c,f.edge.x,f.edge.y,'#ffb447',4.2)
+}
+function drawShaft04(c,q,color){
+ if(q)line04(c,...q.line,color,2.4)
+}
+if(typeof module!=='undefined')module.exports={drawHip04,drawShaft04}
 
 const $=id=>document.getElementById(id),put=(id,v)=>$(id).textContent=v,show=(id,v)=>$(id).hidden=!v
 const video=$('video'),work=document.createElement('canvas');work.width=W;work.height=H
@@ -546,6 +931,9 @@ function replay(i){
  const f=last.clip[i];raster(rctx,f.a);let q=last.axes.find(v=>v.t===f.t)
  if(q){let [x,y,a,b]=q.line;rctx.beginPath();rctx.moveTo(x,y);rctx.lineTo(a,b);rctx.strokeStyle='#061a18';rctx.lineWidth=5;rctx.stroke();rctx.strokeStyle=last.series.length?'#57ffcc':'#ffb03d';rctx.lineWidth=2.5;rctx.stroke()}
  if(f.body&&$('drawPose').checked)paintBody(rctx,f.body)
+ if($('drawPose').checked)drawHip04(rctx,last,f)
+ if(last.comparison?.up===f)drawShaft04(rctx,last.comparison.upLine,'#ffcb71')
+ if(last.comparison?.down===f)drawShaft04(rctx,last.comparison.downLine,'#8de6ff')
  put('poseFrame',f.body?'Busto '+fmt(f.body.tilt,1)+'° · '+f.body.wrists+(f.body.wrists===1?' polso':' polsi'):f.examined?'Busto non leggibile':'Posa non campionata')
  showCursor(i)
  put('playback',(i+1)+' / '+last.clip.length+(q?last.series.length?' · '+fmt(q.deg,1)+'°':' · Candidato':''))
@@ -560,20 +948,19 @@ $('slow').onclick=()=>{if(playing)return pause();if(!last)return;if(clipIndex>=l
 $('slider').oninput=e=>{pause();replay(+e.target.value)}
 $('prev').onclick=()=>{pause();replay(clipIndex-1)};$('next').onclick=()=>{pause();replay(clipIndex+1)}
 function notify(r){
- pause();last=r;const e=r.info,n=s.events.length
+ pause();last=r;whichHip='pass';put('pending04','');const e=r.info,n=s.events.length
  focusKey=e.phases.markers.top?'top':e.phases.markers.pass?'pass':null
  clipIndex=0;put('swingTitle','Swing '+n)
  show('last',true);$('slider').max=r.clip.length-1
 
- put('result',e.changeDeg==null?'Movimento rilevato. Asta non misurabile.':r.series.map(q=>fmt(q.deg,1)+'°').join(' → ')+' · Δ '+signed(e.changeDeg))
  if(n===1)$('list').replaceChildren()
  const node=document.createElement('div');node.className='row'
- for(let v of ['Swing '+n,fmt(e.rate,1)+' fps',e.changeDeg==null?'Asta —':signed(e.changeDeg)]){let z=document.createElement('span');z.textContent=v;node.append(z)}
+ for(let v of ['Swing '+n,fmt(e.rate,1)+' fps',e.changeDeg==null?'Asta —':signed(e.changeDeg)]){let z=document.createElement('span');z.textContent=v;node.append(z);r.shaftBadge=z}
  r.badge=document.createElement('span');node.append(r.badge);updateCard(r)
  $('list').prepend(node);put('count',n)
  put('flash','Swing '+n+' · Mantieni il finish')
  show('flash',true);clearTimeout(flash);flash=setTimeout(()=>show('flash',false),1900)
- say('Swing '+n+(e.changeDeg==null?'. Asta non leggibile.':'. Traccia disponibile.'))
+ say('Swing '+n)
 }
 function processFrame(t,a,rgba,recorded){
  const ev=s.push(t,a),frame=s.frames.at(-1)
@@ -590,7 +977,7 @@ function finish(msg='Sessione terminata.'){
  if(method==='video')video.cancelVideoFrameCallback?.(handle);else cancelAnimationFrame(handle)
  if(stream){for(let tr of stream.getTracks())tr.stop();stream=null}
  video.pause();video.srcObject=null;ctx.clearRect(0,0,W,H);sctx.clearRect(0,0,W,H);speech?.cancel()
- if(s){s.frames=[];s.prev=null}
+ put('pending04','');if(s){s.frames=[];s.prev=null}
  document.body.classList.remove('running')
  for(let id of ['video','simulation','signal','stop','flash'])show(id,false)
  show('standby',true);show('start',true);if($('demo'))show('demo',true)
@@ -598,7 +985,7 @@ function finish(msg='Sessione terminata.'){
  put('message',msg);$('bar').style.width='0%'
 }
 function reset(){
- resetTiles();phases=null;initStats();overlay.style.width=overlay.style.height="";if(video.dataset)delete video.dataset.fit;
+ clearComparisons();resetTiles();phases=null;put('pending04','');initStats();overlay.style.width=overlay.style.height="";if(video.dataset)delete video.dataset.fit;
  pause();last=null;clipIndex=0;s=null;phase='';wall=-Infinity;loadMs=loadCount=0;meta={}
  rctx.clearRect(0,0,W,H);image.data.fill(0);show('last',false)
  put('list','Nessun colpo rilevato.');put('count','0');put('rate','—');put('gaps','0');put('banner','');put('source','In attesa');put('meta','Il contatore si riattiva da solo tra i colpi.')
@@ -606,7 +993,7 @@ function reset(){
 }
 function begin(kind){
  reset();active=true;s=new Session();phases=new PhaseTracker();show('liveTrack',true);let id=++epoch
- meta={source:kind,version:3,bodyEnabled:kind==='demo'||$('enableBody').checked,requested:kind==='camera'?+$('freq').value:30}
+ meta={source:kind,version:4,bodyEnabled:kind==='demo'||$('enableBody').checked,requested:kind==='camera'?+$('freq').value:30}
  $('enableBody').disabled=true;show('start',false);if($('demo'))show('demo',false);show('stop',true);$('freq').disabled=true
  put('message','Preparazione…');voices()
  if(kind==='camera'){say('Avvio sessione');if(!localVoice&&$('voice').checked)put('banner','Nessuna voce italiana locale. Segui gli avvisi sullo schermo.')}
@@ -699,7 +1086,7 @@ function workerBody(){
  }catch(err){self.postMessage({error:true})}
  }
 }
-let worker=null,bodyModel=null,bodyMode='off',job=null,queue=[],generation=0,jobId=0,bootTimer=0,jobTimer=0
+let worker=null,bodyModel=null,bodyMode='off',job=null,generation=0,jobId=0,bootTimer=0,jobTimer=0
 let lastAttempt=-Infinity,bodyTimes=[],bodyState='',lastBody=-Infinity,totalBody=0,totalValid=0,poseTime=0
 const overlay=$('skeleton'),ol=overlay.getContext('2d')
 const scratch=document.createElement('canvas');scratch.width=W;scratch.height=H
@@ -710,8 +1097,8 @@ function blankPose(){
 }
 function releaseBody(){
  generation++;clearTimeout(bootTimer);clearTimeout(jobTimer)
- worker?.terminate();worker=null;bodyModel?.close?.();bodyModel=null;queue=[];job=null
- bodyMode='off';sc.clearRect(0,0,W,H);blankPose()
+ worker?.terminate();worker=null;bodyModel?.close?.();bodyModel=null;job=null
+ if(last){last.reviewActive=false;summary04(last)}put('pending04','');bodyMode='off';sc.clearRect(0,0,W,H);blankPose()
 }
 function bodyStop(){
  if(meta.body){
@@ -733,8 +1120,8 @@ function startBody(id){
  bodyMode='loading';bodyLabel('Carico il modello…')
  const fallback=async()=>{
  if(generation!==token||id!==epoch||bodyMode==='main-loading')return
- clearTimeout(bootTimer);clearTimeout(jobTimer);worker?.terminate();worker=null;job=null;queue=[]
- bodyMode='main-loading';bodyLabel('Avvio modalità leggera…')
+ clearTimeout(bootTimer);clearTimeout(jobTimer);worker?.terminate();worker=null;job=null
+ if(last){last.reviewActive=false;summary04(last)}put('pending04','');bodyMode='main-loading';bodyLabel('Avvio modalità leggera…')
  bootTimer=setTimeout(()=>{if(generation===token)unavailable()},24000)
  try{
  const obj=await loadBody()
@@ -787,8 +1174,7 @@ function received(points){
  if(last?.clip.includes(f)){
  updateCard(last)
  }
- if(s.last>=s.det.until)queue=[]
- if(queue.length)dispatch(queue.shift(),null)
+ if(last?.reviewActive)continueReview(last)
 }
 function dispatch(f,rgba){
  const live=!!rgba
@@ -816,20 +1202,28 @@ function dispatch(f,rgba){
 function sampleBody(f,rgba){
  if(bodyMode!=='worker'&&bodyMode!=='main')return
  if(f.t-lastBody>200){blankPose();if(f.t-lastBody>800&&totalBody)bodyLabel('In cerca del corpo')}
- if(job||queue.length||f.t-lastAttempt<(bodyMode==='worker'?76:155))return
+ if(job||f.t-lastAttempt<(bodyMode==='worker'?76:155))return
  lastAttempt=f.t;dispatch(f,rgba)
 }
 function queueAxes(r){
  if(!['worker','main'].includes(bodyMode))return
- const marks=r.info.phases.markers
- const at=k=>r.clip[marks[k]?.frame]
- const targets=[at('top'),at('pass'),...r.axes.map(q=>r.clip.find(f=>f.t===q.t)),at('down')]
- queue=[...new Set(targets)].filter(f=>f&&!f.examined&&f!==job?.f).slice(0,7)
- if(!job&&queue.length)dispatch(queue.shift(),null)
+ r.reviewActive=true;r.info.rechecks=0
+ if(!job)continueReview(r)
+}
+function continueReview(r){
+ let target
+ if(r===last&&r.info.rechecks<9&&s.last<s.det.until&&active)target=nextReview(r)
+ if(target){
+  r.info.rechecks++
+  put('pending04','Verifica dei fotogrammi in corso…')
+  summary04(r);dispatch(target,null)
+ }else{
+  r.reviewActive=false;put('pending04','');summary04(r)
+ }
 }
 function updateCard(r){
  renderPhases(r)
- const a=bodyStats(r);r.info.body=a
+ const a=r.info.body
  show('bDetail',true)
  const seq=a.wristSequence==='R'?'Polso destro · salita e discesa':a.wristSequence==='L'?'Polso sinistro · salita e discesa':'Sequenza del polso incompleta'
  put('bResult',!a.examined?'Nessuna posa disponibile':seq)
@@ -912,6 +1306,7 @@ function renderPhases(r){
   if(mark)paintThumb(c,r.clip[mark.frame])
   r.tiles[i]=mark?.frame
  })
+ analyze04(r);render04(r)
  if(focusKey&&q.markers[focusKey])clipIndex=q.markers[focusKey].frame
  replay(clipIndex)
 }
@@ -942,5 +1337,114 @@ phaseKeys.forEach((key,i)=>{
  }
 })
 $('quick').onclick=()=>$('last').scrollIntoView({block:'start'})
+
+let hipView=true,whichHip='pass',pair04=[]
+const aux=document.createElement('canvas');aux.width=W;aux.height=H
+const auxCtx=aux.getContext('2d')
+const pct04=v=>(v>0?'+':'')+fmt(v,1)+'%'
+const angle04=v=>fmt(v,1)+'°'
+const issues04={
+ pose:'Attiva Analisi corpo e controlla che siano visibili le anche.',
+ start:'Serve un profilo del bacino leggibile per più immagini all’address.',
+ unstable:'Posizione iniziale instabile. Rimani fermo un secondo.',
+ angle:'Allinea la ripresa dietro le mani, con la palla a destra sullo schermo.',
+ samples:'Profilo o articolazioni poco leggibili durante la discesa.',
+ phases:'Servono top, discesa e passaggio riconoscibili.',
+ camera:'Stabilità dello sfondo non verificata. Fissa il telefono e prova con più luce.'
+}
+const findings04={
+ quiet:'Nessun segnale concorde di anticipo',
+ possible:'Possibile early extension',
+ mixed:'Movimento del bacino da verificare',
+ earlier:'Avanzamento già visibile al top',
+ unknown:'Bacino non valutabile'
+}
+function clearComparisons(){
+ pair04=[]
+ for(let id of ['left04','right04'])$(id).getContext('2d').clearRect(0,0,270,310)
+ auxCtx.clearRect(0,0,W,H)
+}
+function jump04(idx){
+ if(!last||!Number.isInteger(idx))return
+ pause();replay(idx);$('replay').scrollIntoView?.({block:'center'})
+}
+function fillCrop(id,r,idx,cut,stroke,col){
+ const f=r.clip[idx]
+ raster(auxCtx,f.a)
+ if(hipView)drawHip04(auxCtx,r,f)
+ else{
+  drawShaft04(auxCtx,stroke,col)
+  const w=f.body?.p[r.info.shallow.wrist==='R'?16:15]
+  if(w)dot04(auxCtx,w[0],w[1],'#ff92ba',4)
+ }
+ $(id).getContext('2d').drawImage(aux,...cut,0,0,270,310)
+}
+function summary04(r){
+ const {early,shallow,phases:q}=r.info
+ const label={quiet:'nessun anticipo evidente',possible:'possibile anticipo',earlier:'già avanti al top',mixed:'da verificare',unknown:'dati insufficienti'}
+ const d=shallow.differenceDeg
+ const shaft=shallow.state!=='paired'?'confronto non disponibile':Math.abs(d)<3?'angoli simili':fmt(Math.abs(d))+'° più '+(d>0?'piatta':'verticale')+' in discesa'
+ const line=r.reviewActive?'Verifica dei fotogrammi…':'Bacino · '+label[early.state]+'\nAsta a quota simile del polso · '+shaft
+ put('quick','Swing '+s.events.length+'   /   Rivedi '+Object.keys(q.markers).length+' fasi  ›\n'+line)
+}
+function render04(r){
+ if(!r||last!==r)return
+ const e=r.info,p=e.early,h=e.shallow
+ summary04(r)
+ $('hipTab').setAttribute('aria-pressed',String(hipView));$('clubTab').setAttribute('aria-pressed',String(!hipView))
+ const a=hipView&&p.state!=='unknown',b=!hipView&&h.state==='paired'
+ show('frames04',a||b);show('moment04',a)
+ put('metrics04','');put('legend04','')
+ if(hipView){
+  put('verdict',findings04[p.state])
+  put('basis',p.state==='unknown'?issues04[p.reason]:'Spostamenti dall’address in % del busto. Il segno + indica la direzione della palla.')
+  if(a){
+   const z=p[whichHip],v=r.guide,L=v.L
+   const w=Math.min(W,Math.round(L*1.52)),height=w*310/270
+   const x=Math.max(0,Math.min(W-w,v.x0-w*.26)),y=Math.max(0,Math.min(H-height,v.base.body.hip[1]-height*.48))
+   const cut=[x,y,w,height]
+   pair04=[p.initial.frame,z.frame]
+   fillCrop('left04',r,pair04[0],cut);fillCrop('right04',r,pair04[1],cut)
+   put('leftLabel','Address')
+   for(let [key,id,label] of [['top','targetTop','Top'],['down','targetDown','Discesa'],['pass','targetPass','Passaggio']]){
+    $(id).setAttribute('aria-pressed',String(whichHip===key))
+    if(key===whichHip)put('rightLabel',label+' · '+stamp(z.ms))
+   }
+   put('metrics04','Profilo '+pct04(z.rear)+'   ·   Centro anche '+pct04(z.center))
+   put('legend04','Linea verde all’address, punto arancio sul profilo, viola al centro delle anche. Tocca una foto per vederla intera. Stima 2D sperimentale.')
+  }
+ }else{
+  if(b){
+   const d=h.differenceDeg
+   put('verdict',Math.abs(d)<3?'Inclinazioni simili':fmt(Math.abs(d))+'°'+(d>0?' più piatta in discesa':' più verticale in discesa'))
+   put('basis','Polso '+(h.wrist==='R'?'destro':'sinistro')+' a quota simile rispetto alle spalle. Scarto '+fmt(h.heightGapPct,1)+'% del busto.')
+   pair04=[h.up,h.down]
+   const {upLine,downLine}=r.comparison
+   let ymax=Math.max(upLine.line[3],downLine.line[3]),ymin=Math.min(upLine.line[1],downLine.line[1])
+   const y=Math.max(0,Math.min(H-413,Math.floor((ymin+ymax-413)*.5)))
+   fillCrop('left04',r,h.up,[0,y,W,413],upLine,'#ffcb71')
+   fillCrop('right04',r,h.down,[0,y,W,413],downLine,'#8de6ff')
+   put('leftLabel','Salita · '+angle04(h.upDeg));put('rightLabel','Discesa · '+angle04(h.downDeg))
+   put('metrics04','Salita meno discesa   '+signed(d))
+   put('legend04','Angoli 2D rispetto all’orizzontale. Tocca le immagini per controllare i due tratti. L’inizio dello shallowing resta indeterminato.')
+  }else{
+   put('verdict','Confronto a quota simile non disponibile')
+   put('basis',h.state==='height'?'Manca una lettura compatibile in salita.':'Servono lo stesso polso visibile e più tratti affidabili dell’asta. La variazione breve è indicata sotto il replay.')
+  }
+ }
+ if(!a&&!b)clearComparisons()
+ $('toSeries').disabled=!r.series.length
+ put('result',!r.series.length?'Manca una terna continua':r.series.map(q=>angle04(q.deg)).join(' → ')+'  ·  '+signed(e.changeDeg))
+ const t=r.clip[e.phases.markers.top?.frame]?.t
+ put('shortNote',r.series.length?'Da '+fmt(r.series[0].t-t)+' a '+fmt(r.series[2].t-t)+' ms dopo il top. Il segno + indica appiattimento in questo intervallo.':'La terna è distinta dal confronto tra salita e discesa.')
+ if(r.shaftBadge)r.shaftBadge.textContent=e.changeDeg==null?'Asta —':signed(e.changeDeg)
+}
+$('leftGo').onclick=()=>jump04(pair04[0]);$('rightGo').onclick=()=>jump04(pair04[1])
+$('hipTab').onclick=()=>{hipView=true;render04(last)}
+$('clubTab').onclick=()=>{hipView=false;render04(last)}
+$('toSeries').onclick=()=>{if(last?.series.length)jump04(last.clip.findIndex(f=>f.t===last.series[0].t))}
+for(const [id,key] of [['targetTop','top'],['targetDown','down'],['targetPass','pass']]){
+ $(id).onclick=()=>{whichHip=key;render04(last)}
+}
 
 </script></body></html>
